@@ -100,3 +100,9 @@
   font-size: 14px;
   line-height: 1.45;
 }
+
+/* Página pública da tribo sem capa: degradê da casa, sem buraco no topo. */
+.tribo-publica-capa.capa-degrade {
+  background: linear-gradient(135deg, var(--blue) 0%, color-mix(in srgb, var(--blue) 55%, white) 100%);
+  min-height: 120px;
+}

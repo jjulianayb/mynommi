@@ -58,7 +58,7 @@ export function PaginaDaTribo({ id }: { id: string }) {
 
   return (
     <article className="tribo-publica">
-      {capa && (
+      {capa ? (
         <div
           className="tribo-publica-capa"
           aria-hidden="true"
@@ -67,6 +67,9 @@ export function PaginaDaTribo({ id }: { id: string }) {
             backgroundPosition: `${tribo.cover_x ?? 50}% ${tribo.cover_y ?? 50}%`,
           }}
         />
+      ) : (
+        /* Sem capa não fica buraco: entra o degradê da casa. */
+        <div className="tribo-publica-capa capa-degrade" aria-hidden="true" />
       )}
       <header className="tribo-publica-topo">
         <Brand />
