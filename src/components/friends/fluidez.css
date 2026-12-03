@@ -1,0 +1,24 @@
+/* Fluidez (auditoria de 03/12): arquivo novo de tela, para não mexer em styles.css.
+   Chips numa linha com rolagem lateral, sem texto quebrado; capa vazia com degradê. */
+.friends-app .chips,
+.social-app .chips {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.friends-app .chips::-webkit-scrollbar,
+.social-app .chips::-webkit-scrollbar {
+  display: none;
+}
+.friends-app .chip,
+.social-app .chip {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  scroll-snap-align: start;
+}
+.friend-cover {
+  background: linear-gradient(135deg, var(--blue) 0%, color-mix(in srgb, var(--blue) 55%, white) 100%);
+}

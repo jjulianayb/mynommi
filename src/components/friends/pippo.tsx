@@ -17,15 +17,14 @@ import {
   respostaDeInstalar,
   indicarTribo,
   COMECO_DO_PIPPO,
-  NAO_SEI_DO_PIPPO,
   RESPOSTAS_DO_PIPPO,
   baloes,
-  papoPara,
   respostaPara,
 
   respostaPorId,
   type RespostaDoPippo,
 } from "@/lib/pippo-respostas";
+import { NAO_SEI_CONVERSADOR, papoPara, puxaConversa, sugestoesDoPapo } from "./pippo-papo";
 import { climaAgora, dolarAgora, perguntaDeDados } from "@/lib/pippo-dados";
 import type { PerguntaDeDados } from "@/lib/pippo-dados";
 
@@ -250,14 +249,15 @@ export function PippoAjudante({
       ];
       depois = r.depois;
     } else if (r) {
-      baloesDele = [r.abre, ...baloes(r.resposta)];
+      baloesDele = [r.abre, ...baloes(r.resposta), puxaConversa()];
       ir = r.ir;
       depois = r.depois;
     } else if (papo) {
       baloesDele = papo;
-      depois = COMECO_DO_PIPPO;
+      const extra = sugestoesDoPapo(pergunta);
+      depois = extra.length ? extra : COMECO_DO_PIPPO;
     } else {
-      baloesDele = NAO_SEI_DO_PIPPO;
+      baloesDele = NAO_SEI_CONVERSADOR;
       ir = { to: "/ajuda", rotulo: "Abrir a Ajuda" };
       depois = COMECO_DO_PIPPO;
     }

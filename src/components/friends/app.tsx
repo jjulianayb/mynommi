@@ -1,3 +1,4 @@
+import "./fluidez.css";
 import { CommunityDetail } from "./community-detail";
 import { useDemoSession } from "./session";
 import { useSharedTeia } from "@/lib/shared-teias";
@@ -438,7 +439,7 @@ export function Home() {
           </div>
           {suggested.length ? (
             <div className="home-teia-list">
-              {suggested.map((t) => {
+              {suggested.slice(0, 2).map((t) => {
                 const m = isMember(state, t.id);
                 return (
                   <article className="home-teia-card" key={t.id}>
