@@ -123,6 +123,113 @@ const PAPO: Papo[] = [
       ],
     ],
   },
+  {
+    palavras: ["fim de semana", "fds", "final de semana", "hoje a noite", "sexta", "sabado", "domingo", "feriado"],
+    versoes: [
+      [
+        "Dia bom para achar programa.",
+        "Nos rolês das suas tribos você vê o que já tem hora e lugar, e no Descobrir aparece tribo nova.",
+      ],
+      [
+        "Fim de semana combina com rolê.",
+        "Se nenhum te chamar, você mesma pode marcar um na sua tribo.",
+      ],
+    ],
+    sugere: ["role", "tribo"],
+  },
+  {
+    palavras: ["namoro", "namorar", "paquera", "crush", "date", "ficar com alguem", "romance", "pegar alguem"],
+    versoes: [
+      [
+        "A nommi é de amizade, não de namoro.",
+        "Se alguém vier com outra intenção e te incomodar, no perfil da pessoa tem Bloquear e Denunciar nos três pontinhos.",
+      ],
+    ],
+  },
+  {
+    palavras: ["denunciar", "bloquear", "assedio", "assediando", "golpe", "estranho", "estranha", "incomodando", "desconfortavel", "perfil falso", "fake", "me senti mal"],
+    versoes: [
+      [
+        "Sua segurança vem primeiro.",
+        "No perfil da pessoa, toque nos três pontinhos: tem Bloquear e Denunciar. A denúncia vai para a moderação.",
+        "Dentro de uma tribo, a dona da tribo também pode remover a pessoa.",
+      ],
+      [
+        "Isso não é para acontecer por aqui.",
+        "Bloqueia na hora, pelo perfil da pessoa (três pontinhos, Bloquear) e, se quiser, denuncia ali mesmo. A moderação recebe.",
+      ],
+    ],
+  },
+  {
+    palavras: ["foto de perfil", "foto do perfil", "sem foto", "botar foto", "colocar foto", "trocar foto", "mudar foto", "minha foto"],
+    versoes: [
+      [
+        "Perfil com foto recebe bem mais resposta.",
+        "Em Perfil, toque na sua foto para colocar uma. Dá para ajustar o enquadramento antes de salvar.",
+      ],
+    ],
+    sugere: ["match"],
+  },
+  {
+    palavras: ["plano", "planos", "pro", "premium", "assinatura", "quanto custa", "preco", "gratis", "de graca", "cobranca"],
+    versoes: [
+      [
+        "A nommi começa grátis.",
+        "A comparação entre Grátis e Pro está em Planos, com tudo explicado antes de qualquer cobrança.",
+      ],
+    ],
+  },
+  {
+    palavras: ["anfitriao", "anfitria", "parceria", "parceiro", "meu bar", "meu cafe", "meu estudio", "meu restaurante", "meu espaco", "divulgar meu"],
+    versoes: [
+      [
+        "Anfitrião é quem tem um espaço, tipo bar, café ou estúdio, e recebe rolês das tribos.",
+        "Existe um painel do anfitrião para apresentar o lugar e sugerir encontros. Pela Ajuda, a equipe também atende.",
+      ],
+    ],
+  },
+  {
+    palavras: ["convidar", "chamar amiga", "chamar amigo", "trazer amiga", "trazer alguem", "convite"],
+    versoes: [
+      [
+        "A nommi fica melhor com a sua turma.",
+        "Em Convidar você manda o convite direto para as suas amizades.",
+      ],
+      [
+        "Traz uma amiga que até o primeiro rolê fica mais fácil.",
+        "O convite fica em Convidar, no menu.",
+      ],
+    ],
+    sugere: ["convidar"],
+  },
+  {
+    palavras: ["nao respondeu", "nao responde", "me deixou no vacuo", "visualizou e nao respondeu", "demora para responder", "sumiu", "conversa morreu"],
+    versoes: [
+      [
+        "Acontece, e não é culpa sua.",
+        "Se quiser, manda uma segunda mensagem leve. Se não vier resposta, segue para a próxima conexão, que tem muita gente legal por aqui.",
+      ],
+      [
+        "No começo todo mundo enrola um pouco.",
+        "Uma pergunta simples sobre um interesse em comum costuma destravar a conversa.",
+      ],
+    ],
+    sugere: ["match"],
+  },
+  {
+    palavras: ["primeiro role", "encontrar pessoalmente", "encontro pessoal", "medo de ir", "ir sozinha", "ir sozinho", "seguro ir", "e seguro", "primeira vez"],
+    versoes: [
+      [
+        "Para o primeiro rolê: lugar público, de dia, e avisa alguém que você vai.",
+        "Rolê de tribo é melhor ainda, porque você não é a única pessoa nova.",
+      ],
+      [
+        "Receio de primeira vez é normal.",
+        "Vai em rolê de tribo, em lugar público e com hora marcada. Se der, combina de chegar junto com alguém da tribo.",
+      ],
+    ],
+    sugere: ["role"],
+  },
 ];
 
 /** Respostas de papo; `sorteio` (0 a 1) escolhe a versão, para o teste ser previsível. */
@@ -148,7 +255,35 @@ export const PUXA_CONVERSA = [
   "Isso ajudou ou quer ver outra coisa?",
   "Quer que eu te mostre o próximo passo?",
   "Quer saber mais alguma coisa por aqui?",
+  "Faz sentido? Se não, pergunta de outro jeito que eu tento de novo.",
+  "Quer que eu te leve até lá? É só tocar no link.",
 ];
 export const puxaConversa = (sorteio = Math.random()) =>
   PUXA_CONVERSA[Math.min(PUXA_CONVERSA.length - 1, Math.floor(sorteio * PUXA_CONVERSA.length))] ?? "";
+
+/**
+ * "Não sei" com mais de uma versão: honesto, sem inventar, e sempre deixa um
+ * próximo passo. `sorteio` escolhe a versão, para o teste ser previsível.
+ */
+export const NAO_SEI_VERSOES: string[][] = [
+  NAO_SEI_CONVERSADOR,
+  [
+    "Essa eu não sei, e não vou chutar.",
+    "O que eu sei de cor: tribos, rolês, matches, perfil e limites. Quer algum desses?",
+    "O resto, a Ajuda no menu resolve com a equipe.",
+  ],
+  [
+    "Boa pergunta. Minha resposta honesta: não sei.",
+    "Mas se for sobre usar a nommi, eu provavelmente sei. Tenta com outras palavras?",
+  ],
+];
+export const naoSeiConversador = (sorteio = Math.random()): string[] =>
+  NAO_SEI_VERSOES[Math.min(NAO_SEI_VERSOES.length - 1, Math.floor(sorteio * NAO_SEI_VERSOES.length))] ??
+  NAO_SEI_CONVERSADOR;
+
+/** "Sim", "quero", "bora": a pessoa aceitou a sugestão anterior. */
+export const aceitaContinuar = (texto: string): boolean =>
+  ["sim", "quero", "bora", "pode ser", "ok", "beleza", "claro", "vamos", "aceito", "isso"].includes(
+    limpa(texto),
+  );
 

@@ -22,3 +22,81 @@
 .friend-cover {
   background: linear-gradient(135deg, var(--blue) 0%, color-mix(in srgb, var(--blue) 55%, white) 100%);
 }
+
+/* Toque, movimento e contraste (auditoria de 03/12, segunda leva).
+   Tudo com .friends-app na frente para valer mais que as regras antigas,
+   sem mexer no styles.css. */
+.friends-app button,
+.friends-app a,
+.friends-app [role="button"] {
+  touch-action: manipulation;
+}
+
+/* Alvos de toque com pelo menos 44 px onde couber (pedido da Ju). */
+.friends-app .chip {
+  min-height: 44px;
+  align-items: center;
+}
+.friends-app .tribo-linha {
+  min-height: 64px;
+  align-items: center;
+}
+.friends-app .pippo-perguntas button {
+  min-height: 44px;
+}
+
+/* Movimento suave: cartões e linhas sobem 1px no hover e afundam no toque. */
+.friends-app .discovery-person,
+.friends-app .discovery-tribe,
+.friends-app .tribo-linha,
+.friends-app .discovery-friend-photo {
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+@media (hover: hover) {
+  .friends-app .discovery-tribe:hover,
+  .friends-app .tribo-linha:hover {
+    transform: translateY(-1px);
+  }
+}
+.friends-app button:active {
+  transform: scale(0.97);
+}
+
+/* Foco visível com contraste, para teclado e leitor de tela. */
+.friends-app :focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+/* Rolagem suave dentro das telas. */
+.friends-app .app-body,
+.friends-app .pippo-conversa {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .friends-app * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Estado vazio de Suas tribos: card leve com convite, não tela em branco. */
+.friends-app .tribo-vazia {
+  border: 1.5px dashed var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  background: var(--card);
+}
+.friends-app .tribo-vazia p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 1.45;
+}

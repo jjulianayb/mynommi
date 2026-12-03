@@ -24,7 +24,13 @@ import {
   respostaPorId,
   type RespostaDoPippo,
 } from "@/lib/pippo-respostas";
-import { NAO_SEI_CONVERSADOR, papoPara, puxaConversa, sugestoesDoPapo } from "./pippo-papo";
+import {
+  aceitaContinuar,
+  naoSeiConversador,
+  papoPara,
+  puxaConversa,
+  sugestoesDoPapo,
+} from "./pippo-papo";
 import { climaAgora, dolarAgora, perguntaDeDados } from "@/lib/pippo-dados";
 import type { PerguntaDeDados } from "@/lib/pippo-dados";
 
@@ -257,7 +263,7 @@ export function PippoAjudante({
       const extra = sugestoesDoPapo(pergunta);
       depois = extra.length ? extra : COMECO_DO_PIPPO;
     } else {
-      baloesDele = NAO_SEI_CONVERSADOR;
+      baloesDele = naoSeiConversador();
       ir = { to: "/ajuda", rotulo: "Abrir a Ajuda" };
       depois = COMECO_DO_PIPPO;
     }
@@ -405,7 +411,16 @@ export function PippoAjudante({
                 responderComDados(t, dados);
                 return;
               }
-              responder(t, respostaPara(t));
+              const r = respostaPara(t);
+              // "sim", "quero", "bora" depois de uma sugestão: responde a primeira.
+              if (!r && aceitaContinuar(t) && sugestoes.length > 0) {
+                const primeira = respostaPorId(sugestoes[0] ?? "");
+                if (primeira) {
+                  responder(t, primeira);
+                  return;
+                }
+              }
+              responder(t, r);
             }}
           >
             <input
