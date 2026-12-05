@@ -24,6 +24,10 @@ import { Chegada } from "./chegada";
 import { PresencaDoRole } from "./presenca";
 import { useChegada, faseDaTribo } from "@/lib/chegada";
 import { CoverEditor } from "./cover-editor";
+import { AjustarEnquadramento } from "./enquadrar";
+import { CENTRO, paraCss, type Enquadramento } from "@/lib/enquadrar";
+import { isPreset } from "@/lib/covers";
+import { supabase } from "@/integrations/supabase/client";
 import { useTeiaCovers } from "@/lib/covers";
 import { useRoles } from "@/lib/roles";
 import { Combinar, PessoasParaVoce } from "./combinar";
@@ -37,7 +41,7 @@ import { PeopleSearch } from "./real-people";
 import { momentPhoto } from "@/lib/friends-photos";
 import { OpenerSuggest } from "./opener-suggest";
 import { ProfileModeBadge, FirstMeetNotice } from "./privacy";
-import { useState, useEffect, useRef, type ReactNode } from "react";
+import { useState, useEffect, useRef, useCallback, type ReactNode } from "react";
 import { Esqueleto, EmptyState, BrandMark } from "./surfaces";
 import { Link, useNavigate, useLocation } from "@tanstack/react-router";
 import {
@@ -1522,6 +1526,24 @@ export function GroupDetail({ id, boasvindas }: { id: number; boasvindas?: boole
   const shared = useSharedTeia(id, cloud ? (cloudUser?.id ?? null) : null, state.nickname || "nommi");
   const realTeia = useRealTeia(id, cloud && id >= 100000);
   const covers = useTeiaCovers(cloud && id >= 100000 ? id : null);
+  // Reenquadre da capa da tribo (05/12, pedido da Ju): a dona arrasta a capa
+  // como no perfil. O foco é lido aqui porque useTeiaCovers (parte do Claude)
+  // ainda não devolve cover_x/cover_y.
+  const [capaFoco, setCapaFoco] = useState<Enquadramento>(CENTRO);
+  const [ajustarCapaAgora, setAjustarCapaAgora] = useState(0);
+  const carregaFocoCapa = useCallback(async () => {
+    if (!(cloud && id >= 100000)) return;
+    const { data } = await supabase
+      .from("teias")
+      .select("cover_x,cover_y")
+      .eq("id", id)
+      .maybeSingle();
+    const d = data as { cover_x?: number | null; cover_y?: number | null } | null;
+    if (d && d.cover_x != null && d.cover_y != null) setCapaFoco({ x: d.cover_x, y: d.cover_y });
+  }, [cloud, id]);
+  useEffect(() => {
+    void carregaFocoCapa();
+  }, [carregaFocoCapa]);
   // Entrou na tribo: daqui para trás está tudo lido, e o Início para de marcar novo.
   useEffect(() => {
     if (cloud && id >= 100000) void marcarTriboVista(id);
@@ -1830,15 +1852,31 @@ export function GroupDetail({ id, boasvindas }: { id: number; boasvindas?: boole
           ) : undefined
         }
         coverPath={covers.cover}
+        coverPosition={paraCss(capaFoco)}
         coverEditor={
           amCreator && cloudUser ? (
-            <CoverEditor
-              target={{ kind: "teia", teiaId: id, userId: cloudUser.id }}
-              slot="cover"
-              current={covers.cover}
-              onSaved={covers.setCover}
-              label="Trocar capa"
-            />
+            <>
+              <CoverEditor
+                target={{ kind: "teia", teiaId: id, userId: cloudUser.id }}
+                slot="cover"
+                current={covers.cover}
+                onSaved={covers.setCover}
+                label="Trocar capa"
+                onUploaded={() => setAjustarCapaAgora(Date.now())}
+              />
+              {covers.cover && !isPreset(covers.cover) && (
+                <AjustarEnquadramento
+                  me={cloudUser.id}
+                  teiaId={id}
+                  alvo="capa"
+                  imagem={covers.cover}
+                  valor={capaFoco}
+                  onSalvo={() => void carregaFocoCapa()}
+                  autoAbrir={ajustarCapaAgora > 0}
+                  onAutoFechou={() => setAjustarCapaAgora(0)}
+                />
+              )}
+            </>
           ) : undefined
         }
         posts={

@@ -105,6 +105,7 @@ export function CommunityDetail({
   firstMessage,
   posts,
   coverPath,
+  coverPosition,
   coverEditor,
   pedidos,
   secrets,
@@ -125,6 +126,8 @@ export function CommunityDetail({
   firstMessage?: string | undefined;
   posts?: ReactNode;
   coverPath?: string;
+  /** Posição do enquadre da capa (ex.: "30% 70%"), quando a dona ajustou. */
+  coverPosition?: string;
   coverEditor?: ReactNode;
   pedidos?: ReactNode;
   secrets?: ReactNode;
@@ -141,7 +144,10 @@ export function CommunityDetail({
   const memberCount = demoMode ? tribo.members : members.length;
   return (
     <div className="community-detail">
-      <div className="community-cover" style={coverPath ? coverStyle(coverPath) : undefined}>
+      <div
+        className="community-cover"
+        style={coverPath ? { ...coverStyle(coverPath), ...(coverPosition ? { backgroundPosition: coverPosition } : {}) } : undefined}
+      >
         {!coverPath && <img src={capaAbstrata(tribo.name)} alt="Capa ilustrativa da tribo" />}
         {!coverPath && (
           <span className="community-cover-caption">{demoMode ? "Apresentação" : "Imagem ilustrativa"}</span>

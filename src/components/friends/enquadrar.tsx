@@ -6,6 +6,7 @@ import {
   moverFoco,
   paraCss,
   salvarEnquadramento,
+  salvarEnquadramentoDaTribo,
   type Enquadramento,
 } from "@/lib/enquadrar";
 import { Icon } from "./art";
@@ -18,6 +19,7 @@ import { useFriends } from "./store";
  */
 export function AjustarEnquadramento({
   me,
+  teiaId,
   alvo,
   imagem,
   valor,
@@ -27,6 +29,8 @@ export function AjustarEnquadramento({
   onAutoFechou,
 }: {
   me: string;
+  /** Quando é a capa de uma tribo, salva nela e não no perfil. */
+  teiaId?: number;
   alvo: "capa" | "foto";
   imagem: string;
   valor: Enquadramento;
@@ -122,7 +126,10 @@ export function AjustarEnquadramento({
               disabled={salvando}
               onClick={async () => {
                 setSalvando(true);
-                const ok = await salvarEnquadramento(me, alvo, foco);
+                const ok =
+                  teiaId != null
+                    ? await salvarEnquadramentoDaTribo(teiaId, foco)
+                    : await salvarEnquadramento(me, alvo, foco);
                 setSalvando(false);
                 notify(ok ? "Pronto, ficou assim." : "Não deu para salvar agora.");
                 if (ok) {
