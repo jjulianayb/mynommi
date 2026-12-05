@@ -125,6 +125,44 @@ export function Brand({ tagline = true }: { tagline?: boolean }) {
  * Espera com a cara do que vem depois. "Carregando…" escrito em cinza é o que
  * mais faz um app parecer máquina: a pessoa olha para uma frase, não para o app.
  */
+/**
+ * Só monta o conteúdo quando ele está perto de aparecer (auditoria 05/12,
+ * item 8): a Início parou de buscar tudo de uma vez. O que está abaixo da
+ * dobra carrega quando a rolagem se aproxima; antes disso mostra o esqueleto.
+ * Sem IntersectionObserver (navegador antigo), monta na hora.
+ */
+export function AoAproximar({
+  children,
+  tipo = "cartoes",
+}: {
+  children: ReactNode;
+  tipo?: "fila" | "cartoes" | "perfil" | "conversa";
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [perto, setPerto] = useState(false);
+  useEffect(() => {
+    if (perto) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setPerto(true);
+      return;
+    }
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (ents) => {
+        if (ents.some((e) => e.isIntersecting)) {
+          setPerto(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "300px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [perto]);
+  return <div ref={ref}>{perto ? children : <Esqueleto tipo={tipo} />}</div>;
+}
+
 export function Esqueleto({ tipo }: { tipo: "fila" | "cartoes" | "perfil" | "conversa" }) {
   if (tipo === "perfil")
     return (

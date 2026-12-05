@@ -42,7 +42,7 @@ import { momentPhoto } from "@/lib/friends-photos";
 import { OpenerSuggest } from "./opener-suggest";
 import { ProfileModeBadge, FirstMeetNotice } from "./privacy";
 import { useState, useEffect, useRef, useCallback, type ReactNode } from "react";
-import { Esqueleto, EmptyState, BrandMark } from "./surfaces";
+import { AoAproximar, Esqueleto, EmptyState, BrandMark } from "./surfaces";
 import { Link, useNavigate, useLocation } from "@tanstack/react-router";
 import {
   hasSharedTeia,
@@ -407,7 +407,9 @@ export function Home() {
       </div>
       {(filter === "Todas" || filter === "Eventos") &&
         (realHome ? (
-          <Lembrancas ativo={realHome} />
+          <AoAproximar>
+            <Lembrancas ativo={realHome} />
+          </AoAproximar>
         ) : (
           <section className="home-section">
             <div className="section-heading">
@@ -432,7 +434,11 @@ export function Home() {
             </div>
           </section>
         ))}
-      {(filter === "Todas" || filter === "Tribos") && <MinhasTribos ativo={realHome} />}
+      {(filter === "Todas" || filter === "Tribos") && (
+        <AoAproximar tipo="conversa">
+          <MinhasTribos ativo={realHome} />
+        </AoAproximar>
+      )}
       {(filter === "Todas" || filter === "Tribos") && (
         <section className="home-section">
           <div className="section-heading">
@@ -535,7 +541,9 @@ export function Home() {
               <Icon name="arrow" />
             </Link>
           </div>
-          <RolesList me={cloudUser!.id} nickname={state.nickname || "nommi"} />
+          <AoAproximar>
+            <RolesList me={cloudUser!.id} nickname={state.nickname || "nommi"} />
+          </AoAproximar>
         </section>
       )}
       {realHome && (filter === "Todas" || filter === "Amizade" || filter === "Tribos") && (
@@ -547,12 +555,14 @@ export function Home() {
               <Icon name="plus" />
             </Link>
           </div>
-          <Feed
-            me={cloudUser!.id}
-            nickname={state.nickname || "nommi"}
-            emptyTitle="Seu início ainda está quieto."
-            emptyText="Siga pessoas, entre numa tribo ou publique algo para começar."
-          />
+          <AoAproximar>
+            <Feed
+              me={cloudUser!.id}
+              nickname={state.nickname || "nommi"}
+              emptyTitle="Seu início ainda está quieto."
+              emptyText="Siga pessoas, entre numa tribo ou publique algo para começar."
+            />
+          </AoAproximar>
         </section>
       )}
       {question && (
