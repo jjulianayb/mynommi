@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+<rect width="800" height="500" fill="#009C3B"/>
+<filter id="suave" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="38"/></filter>
+<filter id="grao"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.05 0"/><feComposite operator="over" in2="SourceGraphic"/></filter>
+<ellipse cx="425" cy="36" rx="236" ry="135" fill="#007e46" opacity="0.57" filter="url(#suave)" transform="rotate(31 425 36)"/>
+<ellipse cx="639" cy="129" rx="255" ry="112" fill="#FAF9F6" opacity="0.72" filter="url(#suave)" transform="rotate(1 639 129)"/>
+<ellipse cx="602" cy="154" rx="154" ry="252" fill="#009C3B" opacity="0.69" filter="url(#suave)" transform="rotate(110 602 154)"/>
+<ellipse cx="347" cy="167" rx="330" ry="195" fill="#007e46" opacity="0.65" filter="url(#suave)" transform="rotate(62 347 167)"/>
+<ellipse cx="221" cy="315" rx="293" ry="260" fill="#007e46" opacity="0.94" filter="url(#suave)" transform="rotate(75 221 315)"/>
+<ellipse cx="467" cy="71" rx="200" ry="93" fill="#FAF9F6" opacity="0.86" filter="url(#suave)" transform="rotate(8 467 71)"/>
+<ellipse cx="165" cy="475" rx="223" ry="103" fill="#007e46" opacity="0.84" filter="url(#suave)" transform="rotate(6 165 475)"/>
+<ellipse cx="280" cy="318" rx="222" ry="165" fill="#007e46" opacity="0.88" filter="url(#suave)" transform="rotate(161 280 318)"/>
+<ellipse cx="832" cy="118" rx="296" ry="154" fill="#C9DFC9" opacity="0.82" filter="url(#suave)" transform="rotate(5 832 118)"/>
+<ellipse cx="407" cy="411" rx="243" ry="199" fill="#C9DFC9" opacity="0.62" filter="url(#suave)" transform="rotate(45 407 411)"/>
+<ellipse cx="460" cy="398" rx="213" ry="239" fill="#007e46" opacity="0.92" filter="url(#suave)" transform="rotate(3 460 398)"/>
+<ellipse cx="756" cy="46" rx="156" ry="203" fill="#009C3B" opacity="0.93" filter="url(#suave)" transform="rotate(68 756 46)"/>
+<ellipse cx="808" cy="430" rx="209" ry="275" fill="#F2A541" opacity="0.65" filter="url(#suave)" transform="rotate(162 808 430)"/>
+<ellipse cx="212" cy="60" rx="186" ry="268" fill="#FAF9F6" opacity="0.83" filter="url(#suave)" transform="rotate(157 212 60)"/>
+<circle cx="338" cy="486" r="67" fill="#F2A541" opacity="0.85"/>
+<circle cx="578" cy="240" r="70" fill="#C9DFC9" opacity="0.85"/>
+<circle cx="215" cy="271" r="39" fill="#F2A541" opacity="0.85"/>
+<circle cx="489" cy="146" r="68" fill="#C9DFC9" opacity="0.85"/>
+<circle cx="251" cy="255" r="61" fill="#009C3B" opacity="0.85"/>
+<rect width="800" height="500" fill="transparent" filter="url(#grao)"/>
+</svg>

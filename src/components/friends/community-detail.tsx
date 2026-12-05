@@ -7,6 +7,7 @@ import { momentPhoto } from "@/lib/friends-photos";
 import type { Tribo } from "@/lib/tribos";
 import { people } from "@/lib/friends-data";
 import { coverStyle } from "@/lib/covers";
+import { capaAbstrata } from "./descobrir-tribos";
 import "./abas-da-tribo.css";
 
 function communityPhoto(tribo: Tribo) {
@@ -141,7 +142,7 @@ export function CommunityDetail({
   return (
     <div className="community-detail">
       <div className="community-cover" style={coverPath ? coverStyle(coverPath) : undefined}>
-        {!coverPath && <img src={communityPhoto(tribo)} alt="Capa ilustrativa da tribo" />}
+        {!coverPath && <img src={capaAbstrata(tribo.name)} alt="Capa ilustrativa da tribo" />}
         {!coverPath && (
           <span className="community-cover-caption">{demoMode ? "Apresentação" : "Imagem ilustrativa"}</span>
         )}

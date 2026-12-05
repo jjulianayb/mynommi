@@ -28,14 +28,38 @@ const semAcento = (s: string) =>
  * tribos-oficiais mais conhecidas. A capa real enviada pela tribo sempre vem
  * primeiro; a ilustração entra quando a tribo ainda não tem capa própria.
  */
+/**
+ * Capas padrão da nommi (05/12, pedido da Ju): pinturas abstratas, cheias de
+ * cor, sem pessoas, preenchendo a capa inteira. A capa real enviada pela
+ * tribo sempre vem primeiro; a pintura entra quando a tribo ainda não tem
+ * capa própria.
+ */
+const CAPAS_ABSTRATAS = [
+  "/capas-tribos/abstratas/01-verde-coral.svg",
+  "/capas-tribos/abstratas/02-amanhecer.svg",
+  "/capas-tribos/abstratas/03-cerrado.svg",
+  "/capas-tribos/abstratas/04-noite-verde.svg",
+  "/capas-tribos/abstratas/05-coral-lima.svg",
+  "/capas-tribos/abstratas/06-rio.svg",
+  "/capas-tribos/abstratas/07-goiaba.svg",
+  "/capas-tribos/abstratas/08-festa.svg",
+] as const;
+
+/** Uma pintura estável por nome: a mesma tribo vê sempre a mesma capa. */
+export function capaAbstrata(nome: string): string {
+  let h = 0;
+  for (const c of nome) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return CAPAS_ABSTRATAS[h % CAPAS_ABSTRATAS.length] as string;
+}
+
 const CAPAS_DA_JU: Record<string, string> = {
-  "cinema & series": "/capas-tribos/cinema-e-series.png",
-  "cinema e series": "/capas-tribos/cinema-e-series.png",
-  viagens: "/capas-tribos/viagens.png",
-  musica: "/capas-tribos/musica.png",
-  "bem-estar": "/capas-tribos/bem-estar.png",
-  "bem estar": "/capas-tribos/bem-estar.png",
-  livros: "/capas-tribos/livros.png",
+  "cinema & series": "/capas-tribos/abstratas/07-goiaba.svg",
+  "cinema e series": "/capas-tribos/abstratas/07-goiaba.svg",
+  viagens: "/capas-tribos/abstratas/06-rio.svg",
+  musica: "/capas-tribos/abstratas/08-festa.svg",
+  "bem-estar": "/capas-tribos/abstratas/03-cerrado.svg",
+  "bem estar": "/capas-tribos/abstratas/03-cerrado.svg",
+  livros: "/capas-tribos/abstratas/02-amanhecer.svg",
 };
 
 /**
@@ -64,7 +88,9 @@ export function capaDaTribo(
   for (const palavra of semAcento(nome).split(/[^a-z0-9]+/)) {
     if (palavra.length > 2 && CAPAS_DA_JU[palavra]) return CAPAS_DA_JU[palavra] as string;
   }
-  return "";
+  // Sem capa própria e sem categoria conhecida: uma pintura abstrata,
+  // estável pelo nome, em vez do quadrado com ícone.
+  return capaAbstrata(nome);
 }
 
 export function paraSugerida(r: RealTeiaRow): TriboSugerida {
