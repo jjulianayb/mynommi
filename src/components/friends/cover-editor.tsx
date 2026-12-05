@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Icon } from "./art";
 import { Sheet } from "./surfaces";
@@ -23,6 +23,7 @@ export function CoverEditor({
   onSaved,
   label,
   onUploaded,
+  abrirSinal,
 }: {
   target: Target;
   slot: CoverSlot;
@@ -31,12 +32,17 @@ export function CoverEditor({
   label?: string;
   /** Aviso extra quando a pessoa enviou uma foto nova (abre o ajuste na hora). */
   onUploaded?: (value: string) => void;
+  /** Muda o número para abrir a folha de fora (ex.: toque direto na capa). */
+  abrirSinal?: number;
 }) {
   const { notify } = useFriends();
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const title = slot === "cover" ? "Capa" : "Plano de fundo";
+  useEffect(() => {
+    if (abrirSinal) setOpen(true);
+  }, [abrirSinal]);
 
   async function save(value: string): Promise<boolean> {
     setBusy(true);

@@ -107,6 +107,7 @@ export function CommunityDetail({
   coverPath,
   coverPosition,
   coverEditor,
+  onCoverClick,
   pedidos,
   secrets,
   identidade,
@@ -129,6 +130,8 @@ export function CommunityDetail({
   /** Posição do enquadre da capa (ex.: "30% 70%"), quando a dona ajustou. */
   coverPosition?: string;
   coverEditor?: ReactNode;
+  /** Toque direto na capa para trocar (só aparece para quem pode editar). */
+  onCoverClick?: (() => void) | undefined;
   pedidos?: ReactNode;
   secrets?: ReactNode;
   /** Missão, valores e visão, quando a dona escreveu. */
@@ -145,14 +148,32 @@ export function CommunityDetail({
   return (
     <div className="community-detail">
       <div
-        className="community-cover"
+        className={"community-cover" + (onCoverClick ? " tocavel" : "")}
         style={coverPath ? { ...coverStyle(coverPath), ...(coverPosition ? { backgroundPosition: coverPosition } : {}) } : undefined}
+        {...(onCoverClick
+          ? {
+              role: "button",
+              tabIndex: 0,
+              "aria-label": "Trocar a capa da tribo",
+              onClick: onCoverClick,
+              onKeyDown: (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  onCoverClick();
+                }
+              },
+            }
+          : {})}
       >
         {!coverPath && <img src={capaAbstrata(tribo.name)} alt="Capa ilustrativa da tribo" />}
         {!coverPath && (
           <span className="community-cover-caption">{demoMode ? "Apresentação" : "Imagem ilustrativa"}</span>
         )}
-        {coverEditor && <span className="community-cover-edit">{coverEditor}</span>}
+        {coverEditor && (
+          <span className="community-cover-edit" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+            {coverEditor}
+          </span>
+        )}
       </div>
       {pedidos}
       <section className="community-summary">

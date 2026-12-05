@@ -1531,6 +1531,7 @@ export function GroupDetail({ id, boasvindas }: { id: number; boasvindas?: boole
   // ainda não devolve cover_x/cover_y.
   const [capaFoco, setCapaFoco] = useState<Enquadramento>(CENTRO);
   const [ajustarCapaAgora, setAjustarCapaAgora] = useState(0);
+  const [abrirCapaEditor, setAbrirCapaEditor] = useState(0);
   const carregaFocoCapa = useCallback(async () => {
     if (!(cloud && id >= 100000)) return;
     const { data } = await supabase
@@ -1853,6 +1854,7 @@ export function GroupDetail({ id, boasvindas }: { id: number; boasvindas?: boole
         }
         coverPath={covers.cover}
         coverPosition={paraCss(capaFoco)}
+        onCoverClick={amCreator && cloudUser ? () => setAbrirCapaEditor(Date.now()) : undefined}
         coverEditor={
           amCreator && cloudUser ? (
             <>
@@ -1863,6 +1865,7 @@ export function GroupDetail({ id, boasvindas }: { id: number; boasvindas?: boole
                 onSaved={covers.setCover}
                 label="Trocar capa"
                 onUploaded={() => setAjustarCapaAgora(Date.now())}
+                abrirSinal={abrirCapaEditor}
               />
               {covers.cover && !isPreset(covers.cover) && (
                 <AjustarEnquadramento

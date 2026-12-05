@@ -175,3 +175,12 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+/* Capa tocável: quem pode editar toca direto na capa para trocar. */
+.friends-app .community-cover.tocavel {
+  cursor: pointer;
+}
+.friends-app .community-cover.tocavel:focus-visible {
+  outline: 3px solid var(--verde-nommi, #007e46);
+  outline-offset: -3px;
+}
