@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { SemFoto, Avatar, Icon } from "./art";
 import { useFriends } from "./store";
 import { usePresencas, janelaAberta, fraseDaPresenca, recadoDaConfirmacao } from "@/lib/presenca";
+import { Esqueleto } from "./surfaces";
 
 function Face({ avatar, size = 38 }: { avatar: string; size?: number }) {
   return avatar ? (
@@ -84,7 +85,7 @@ export function PresencaDoRole({
       )}
 
       {!ready ? (
-        <p className="small-note">Carregando presenças…</p>
+        <Esqueleto tipo="conversa" />
       ) : presencas.length === 0 ? (
         <p className="small-note">Ninguém confirmou presença ainda. Comece você.</p>
       ) : (

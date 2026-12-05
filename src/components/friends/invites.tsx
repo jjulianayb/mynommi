@@ -9,7 +9,7 @@ import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { people, WHEN_OPTIONS, REGION_OPTIONS, type Invite, type When } from "@/lib/friends-data";
 import { Avatar, Icon } from "./art";
-import { Sheet } from "./surfaces";
+import { Esqueleto, Sheet } from "./surfaces";
 import { useFriends } from "./store";
 
 const ME = 3;
@@ -442,12 +442,10 @@ export function Invites({ initialCreating = false }: { initialCreating?: boolean
                 </div>
               </article>
             ))
+          ) : real.ready ? (
+            <p className="small-note">Ainda não há rolês abertos. Proponha o primeiro!</p>
           ) : (
-            <p className="small-note">
-              {real.ready
-                ? "Ainda não há rolês abertos. Proponha o primeiro!"
-                : "Carregando rolês…"}
-            </p>
+            <Esqueleto tipo="cartoes" />
           )}
         </div>
       ) : (

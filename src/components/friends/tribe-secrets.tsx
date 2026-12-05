@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { SemFoto, Avatar, Icon } from "./art";
-import { EmptyState } from "./surfaces";
+import { Esqueleto, EmptyState } from "./surfaces";
 import { SafetyMenu } from "./social-feed";
 import { useSecrets, timeLeft, PRAZOS, MAX_SECRET, DIAS_PADRAO } from "@/lib/secrets";
 import { timeAgo } from "@/lib/posts";
@@ -120,7 +120,7 @@ export function TribeSecrets({
       )}
 
       {!ready ? (
-        <p className="small-note">Carregando…</p>
+        <Esqueleto tipo="cartoes" />
       ) : secrets.length === 0 ? (
         <EmptyState
           title="Ainda não contaram nada por aqui."
