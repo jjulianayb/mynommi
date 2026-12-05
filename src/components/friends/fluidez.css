@@ -127,3 +127,19 @@
   pointer-events: none;
   z-index: 1;
 }
+
+/* Conversas vazia (auditoria item 7): o Pippo puxa a conversa. */
+.friends-app .pippo-chama {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 4px 0 16px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--butter);
+}
+.friends-app .pippo-chama p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
