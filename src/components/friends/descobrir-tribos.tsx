@@ -67,7 +67,7 @@ export function capaDaTribo(
   return "";
 }
 
-function paraSugerida(r: RealTeiaRow): TriboSugerida {
+export function paraSugerida(r: RealTeiaRow): TriboSugerida {
   return {
     id: r.id,
     nome: r.name,
@@ -147,7 +147,7 @@ function contagemCurta(n: number): string {
 }
 
 /** Capa quadrada: foto real, ilustração da Ju ou monograma honesto. */
-function CapaTribo({ t }: { t: TriboSugerida }) {
+export function CapaTribo({ t }: { t: TriboSugerida }) {
   const [quebrou, setQuebrou] = useState(false);
   if (t.capa && !quebrou)
     return (

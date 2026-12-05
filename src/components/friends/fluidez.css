@@ -143,3 +143,35 @@
   font-size: 14px;
   line-height: 1.45;
 }
+
+/* Tribos abertas (auditoria item 5): capa grande no cartão, uma frase e o
+   botão de entrar à vista. O cartão não carrega padding na capa. */
+.friends-app .group-card.tribo-com-capa {
+  padding-top: 0;
+  overflow: hidden;
+}
+.friends-app .tribo-capa-card {
+  display: block;
+  height: 132px;
+  margin: 0 -20px 12px;
+  overflow: hidden;
+  background: var(--butter);
+  display: grid;
+  place-items: center;
+}
+.friends-app .tribo-capa-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.friends-app .tribo-capa-card .dc-tribo-arte {
+  width: 100%;
+  height: 100%;
+}
+.friends-app .group-card .tribo-about {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

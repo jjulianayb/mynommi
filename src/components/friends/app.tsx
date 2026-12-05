@@ -18,6 +18,7 @@ import { InstallBanner } from "./install-banner";
 import { StoriesStrip } from "./stories-strip";
 import { VitrineTop, MatchCards } from "./home-vitrine";
 import { DirectConversations } from "./direct-chat";
+import { CapaTribo, paraSugerida } from "./descobrir-tribos";
 import { TribeSecrets } from "./tribe-secrets";
 import { Chegada } from "./chegada";
 import { PresencaDoRole } from "./presenca";
@@ -1301,7 +1302,18 @@ function RealGroups({ userId }: { userId: string }) {
         </p>
         <div className="group-grid">
           {tribosAbertasVisiveis(open, verMaisTribos).map((r) => (
-            <article className="group-card card-vivo" key={r.id}>
+            <article className="group-card card-vivo tribo-com-capa" key={r.id}>
+              {/* Auditoria item 5 (03/12): capa grande, uma frase e o botão de
+                  entrar à vista. Regra, criadora e o texto inteiro ficam na
+                  página da tribo, a um toque daqui. */}
+              <Link
+                to="/grupos/$id"
+                params={{ id: String(r.id) }}
+                className="tribo-capa-card"
+                aria-label={`Abrir a tribo ${r.name}`}
+              >
+                <CapaTribo t={paraSugerida(r)} />
+              </Link>
               <div className="row">
                 <ToneIcon icon={r.kind === "role" ? "pin" : "teia"} tone={r.kind === "role" ? "yellow" : "teal"} />
                 <div>
@@ -1325,12 +1337,6 @@ function RealGroups({ userId }: { userId: string }) {
                 </div>
               </div>
               {r.about && <p className="tribo-about">{r.about}</p>}
-              {r.rule && (
-                <p className="small-note">
-                  <Icon name="lock" /> {r.rule}
-                </p>
-              )}
-              {!r.official && r.creator_nickname && <p className="small-note">Criada por {r.creator_nickname}</p>}
               <div className="group-card-bottom">
                 <BotaoDaPorta
                   me={userId}
