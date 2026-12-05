@@ -617,25 +617,46 @@ function RadarPorta() {
 export function Discover() {
   const { cloudUser, demoMode: dm } = useDemoSession();
   const [busca, setBusca] = useState("");
-  if (cloudUser && !dm)
+  // Auditoria de 03/12: texto explicativo e a busca grande só na primeira
+  // visita. Depois disso o cartão sobe e a busca fica recolhida no detalhe.
+  const [primeiraVez] = useState(() => {
+    try {
+      return !window.localStorage.getItem("nommi-descobrir-viu");
+    } catch {
+      return true;
+    }
+  });
+  useEffect(() => {
+    try {
+      window.localStorage.setItem("nommi-descobrir-viu", "1");
+    } catch {
+      /* sem armazenamento: a explicação aparece de novo, sem problema */
+    }
+  }, []);
+  if (cloudUser && !dm) {
+    const campoBusca = (
+      <label className="search-field">
+        <Icon name="users" />
+        <input
+          className="input"
+          type="search"
+          value={busca}
+          onChange={(e) => setBusca(e.target.value)}
+          placeholder="Buscar por apelido ou cidade"
+          aria-label="Buscar nommi por apelido ou cidade"
+          maxLength={40}
+        />
+      </label>
+    );
     return (
       <>
         <Title title="Encontre sua tribo" />
-        <p className="intro">
-          Gente que combina com você, pelo que vocês têm em comum. Quando o sim é dos dois lados, a conversa abre.
-        </p>
-        <label className="search-field">
-          <Icon name="users" />
-          <input
-            className="input"
-            type="search"
-            value={busca}
-            onChange={(e) => setBusca(e.target.value)}
-            placeholder="Buscar por apelido ou cidade"
-            aria-label="Buscar nommi por apelido ou cidade"
-            maxLength={40}
-          />
-        </label>
+        {primeiraVez && (
+          <p className="intro">
+            Gente que combina com você, pelo que vocês têm em comum. Quando o sim é dos dois lados, a conversa abre.
+          </p>
+        )}
+        {primeiraVez && campoBusca}
         {busca.trim() ? (
           <PeopleSearch userId={cloudUser.id} query={busca} />
         ) : (
@@ -643,6 +664,7 @@ export function Discover() {
             <Combinar me={cloudUser.id} />
             <details className="descobrir-busca">
               <summary>Procurar alguém pelo apelido ou pela cidade</summary>
+              {!primeiraVez && campoBusca}
               <RadarPorta />
               <PeopleSearch userId={cloudUser.id} />
             </details>
@@ -650,6 +672,7 @@ export function Discover() {
         )}
       </>
     );
+  }
   return <DemoDiscover />;
 }
 function DemoDiscover() {

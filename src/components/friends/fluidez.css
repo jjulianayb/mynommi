@@ -106,3 +106,24 @@
   background: linear-gradient(135deg, var(--blue) 0%, color-mix(in srgb, var(--blue) 55%, white) 100%);
   min-height: 120px;
 }
+
+/* Contraste (auditoria item 9): cinza de apoio um passo mais escuro no app. */
+.friends-app {
+  --muted-foreground: oklch(0.47 0.03 263);
+}
+
+/* Texto sobre foto sempre legível: camada escura padrão. */
+.friends-app .community-cover-caption {
+  background: oklch(0.252 0.029 264 / 0.82);
+}
+.friends-app .story-viewer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 120px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0));
+  pointer-events: none;
+  z-index: 1;
+}
