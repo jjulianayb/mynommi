@@ -1543,6 +1543,8 @@ export function GroupDetail({ id, boasvindas }: { id: number; boasvindas?: boole
   // nem os pedidos de entrada na própria tribo.
   const amCreator =
     !!cloudUser && (realTeia.row?.i_am_creator === true || realTeia.row?.created_by === cloudUser.id);
+  // Pedido da Ju (05/12): a embaixadora da tribo também troca a capa.
+  const podeTrocarCapa = amCreator || realTeia.row?.i_am_embaixadora === true;
   const navigate = useNavigate();
   const g =
     (cloud && realTeia.row ? { ...toTeia(realTeia.row), members: shared.members.length } : undefined) ??
@@ -1840,9 +1842,9 @@ export function GroupDetail({ id, boasvindas }: { id: number; boasvindas?: boole
         }
         coverPath={covers.cover}
         coverPosition={paraCss(capaFoco)}
-        onCoverClick={amCreator && cloudUser ? () => setAbrirCapaEditor(Date.now()) : undefined}
+        onCoverClick={podeTrocarCapa && cloudUser ? () => setAbrirCapaEditor(Date.now()) : undefined}
         coverEditor={
-          amCreator && cloudUser ? (
+          podeTrocarCapa && cloudUser ? (
             <>
               <CoverEditor
                 target={{ kind: "teia", teiaId: id, userId: cloudUser.id }}
