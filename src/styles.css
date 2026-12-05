@@ -6940,6 +6940,42 @@ a.community-member > .friend-icon:last-child {
 .stories-empty {
   margin: 4px 0;
 }
+/* Fita vazia vira convite (auditoria 05/12): um toque abre a câmera. */
+.stories-convite {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  padding: 10px 14px;
+  border: 1.5px dashed var(--primary);
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--foreground);
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+.stories-convite span {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--muted-foreground);
+}
+.stories-convite b {
+  color: var(--primary);
+  font-weight: 600;
+}
+.stories-convite svg {
+  flex: none;
+  color: var(--primary);
+}
+.stories-convite:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
 .stories-mine-link {
   background: none;
   border: 0;
