@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { ehFoto, fotoParaEnviar } from "./foto-do-post";
+import { CENTRO, type Enquadramento } from "./enquadrar";
 
 export type CoverSlot = "cover" | "background";
 /**
@@ -14,14 +15,36 @@ export type CoverSlot = "cover" | "background";
 export const MAX_COVER_BYTES = 30 * 1024 * 1024;
 const BUCKET = "covers";
 
-/** Planos de fundo prontos da nommi, para quem não quer enviar foto. */
-export const PRESET_BACKGROUNDS = [
-  { id: "teia-verde", label: "Tribo verde", css: "linear-gradient(160deg,#075E3B,#00A651)" },
-  { id: "amanhecer", label: "Amanhecer", css: "linear-gradient(160deg,#FFDF00,#FF6B5B)" },
-  { id: "papel", label: "Papel", css: "linear-gradient(160deg,#FAF9F6,#E8DDC4)" },
-  { id: "noite", label: "Noite", css: "linear-gradient(160deg,#111111,#2E2E2E)" },
-  { id: "cerrado", label: "Cerrado", css: "linear-gradient(160deg,#C9DFC9,#009C3B)" },
-] as const;
+/**
+ * Planos de fundo prontos da nommi, para quem não quer enviar foto.
+ *
+ * Pedido da Ju (05/12): os fundos prontos viram pinturas abstratas coloridas,
+ * sem pessoas, preenchendo a capa inteira. São as mesmas oito pinturas das
+ * capas padrão das tribos (public/capas-tribos/abstratas).
+ *
+ * Os gradientes antigos ficam marcados como legado: quem já tinha escolhido
+ * um continua vendo a capa que escolheu (nada se apaga), mas a escolha nova
+ * mostra só as pinturas.
+ */
+export type PresetDeFundo = { id: string; label: string; css: string; legado?: boolean };
+
+const pintura = (arquivo: string) => `url("/capas-tribos/abstratas/${arquivo}") center / cover no-repeat`;
+
+export const PRESET_BACKGROUNDS: PresetDeFundo[] = [
+  { id: "pintura-verde-coral", label: "Pintura verde e coral", css: pintura("01-verde-coral.svg") },
+  { id: "pintura-amanhecer", label: "Pintura amanhecer", css: pintura("02-amanhecer.svg") },
+  { id: "pintura-cerrado", label: "Pintura cerrado", css: pintura("03-cerrado.svg") },
+  { id: "pintura-noite-verde", label: "Pintura noite verde", css: pintura("04-noite-verde.svg") },
+  { id: "pintura-coral-lima", label: "Pintura coral e lima", css: pintura("05-coral-lima.svg") },
+  { id: "pintura-rio", label: "Pintura rio", css: pintura("06-rio.svg") },
+  { id: "pintura-goiaba", label: "Pintura goiaba", css: pintura("07-goiaba.svg") },
+  { id: "pintura-festa", label: "Pintura festa", css: pintura("08-festa.svg") },
+  { id: "teia-verde", label: "Tribo verde", css: "linear-gradient(160deg,#075E3B,#00A651)", legado: true },
+  { id: "amanhecer", label: "Amanhecer", css: "linear-gradient(160deg,#FFDF00,#FF6B5B)", legado: true },
+  { id: "papel", label: "Papel", css: "linear-gradient(160deg,#FAF9F6,#E8DDC4)", legado: true },
+  { id: "noite", label: "Noite", css: "linear-gradient(160deg,#111111,#2E2E2E)", legado: true },
+  { id: "cerrado", label: "Cerrado", css: "linear-gradient(160deg,#C9DFC9,#009C3B)", legado: true },
+];
 
 export function coverProblem(file: { type: string; size: number }): string | null {
   if (!ehFoto(file.type)) return "Escolha uma imagem.";
@@ -113,23 +136,30 @@ export async function saveTeiaCover(teiaId: number, slot: CoverSlot, value: stri
   return !error;
 }
 
-/** Capa e plano de fundo de uma tribo, lidos do servidor. */
+/** Capa e plano de fundo de uma tribo, lidos do servidor, com o enquadre da capa. */
 export function useTeiaCovers(teiaId: number | null) {
   const [cover, setCover] = useState("");
   const [background, setBackground] = useState("");
+  const [focoCapa, setFocoCapa] = useState<Enquadramento>(CENTRO);
   const load = useCallback(async () => {
     if (teiaId == null) return;
     const { data } = await supabase
       .from("teias")
-      .select("cover_path,background_path")
+      .select("cover_path,background_path,cover_x,cover_y")
       .eq("id", teiaId)
       .maybeSingle();
-    const d = data as { cover_path?: string; background_path?: string } | null;
+    const d = data as {
+      cover_path?: string;
+      background_path?: string;
+      cover_x?: number | null;
+      cover_y?: number | null;
+    } | null;
     setCover(d?.cover_path ?? "");
     setBackground(d?.background_path ?? "");
+    if (d && d.cover_x != null && d.cover_y != null) setFocoCapa({ x: d.cover_x, y: d.cover_y });
   }, [teiaId]);
   useEffect(() => {
     void load();
   }, [load]);
-  return { cover, background, setCover, setBackground, reload: load };
+  return { cover, background, setCover, setBackground, focoCapa, reload: load };
 }

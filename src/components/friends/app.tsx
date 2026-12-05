@@ -1527,24 +1527,10 @@ export function GroupDetail({ id, boasvindas }: { id: number; boasvindas?: boole
   const realTeia = useRealTeia(id, cloud && id >= 100000);
   const covers = useTeiaCovers(cloud && id >= 100000 ? id : null);
   // Reenquadre da capa da tribo (05/12, pedido da Ju): a dona arrasta a capa
-  // como no perfil. O foco é lido aqui porque useTeiaCovers (parte do Claude)
-  // ainda não devolve cover_x/cover_y.
-  const [capaFoco, setCapaFoco] = useState<Enquadramento>(CENTRO);
+  // como no perfil. O foco vem do useTeiaCovers, que lê cover_x/cover_y.
+  const capaFoco = covers.focoCapa;
   const [ajustarCapaAgora, setAjustarCapaAgora] = useState(0);
   const [abrirCapaEditor, setAbrirCapaEditor] = useState(0);
-  const carregaFocoCapa = useCallback(async () => {
-    if (!(cloud && id >= 100000)) return;
-    const { data } = await supabase
-      .from("teias")
-      .select("cover_x,cover_y")
-      .eq("id", id)
-      .maybeSingle();
-    const d = data as { cover_x?: number | null; cover_y?: number | null } | null;
-    if (d && d.cover_x != null && d.cover_y != null) setCapaFoco({ x: d.cover_x, y: d.cover_y });
-  }, [cloud, id]);
-  useEffect(() => {
-    void carregaFocoCapa();
-  }, [carregaFocoCapa]);
   // Entrou na tribo: daqui para trás está tudo lido, e o Início para de marcar novo.
   useEffect(() => {
     if (cloud && id >= 100000) void marcarTriboVista(id);
@@ -1874,7 +1860,7 @@ export function GroupDetail({ id, boasvindas }: { id: number; boasvindas?: boole
                   alvo="capa"
                   imagem={covers.cover}
                   valor={capaFoco}
-                  onSalvo={() => void carregaFocoCapa()}
+                  onSalvo={() => void covers.reload()}
                   autoAbrir={ajustarCapaAgora > 0}
                   onAutoFechou={() => setAjustarCapaAgora(0)}
                 />

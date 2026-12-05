@@ -113,7 +113,7 @@ export function CoverEditor({
           </label>
           <b className="partner-label">Ou escolha um fundo da nommi</b>
           <div className="cover-presets">
-            {PRESET_BACKGROUNDS.map((p) => (
+            {PRESET_BACKGROUNDS.filter((p) => !p.legado).map((p) => (
               <button
                 type="button"
                 key={p.id}
