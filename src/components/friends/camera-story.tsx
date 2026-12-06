@@ -24,7 +24,7 @@ import {
   suavizarNoCanvas,
   type Ajustes,
 } from "@/lib/beleza";
-import { MAX_CAPTION, type StoryAudience } from "@/lib/stories";
+import { MAX_CAPTION, storyProblem, type StoryAudience } from "@/lib/stories";
 import { Icon } from "./art";
 import { Sheet } from "./surfaces";
 import { useFriends } from "./store";
@@ -168,14 +168,21 @@ export function CameraStory({ onClose, onPublish }: { onClose: () => void; onPub
   }
 
   /**
-   * Foto da galeria. Passa pelo mesmo canvas da câmera: é o que converte o
-   * HEIC do iPhone em JPEG e o que aplica o filtro escolhido. Vídeo da galeria
-   * continua de fora de propósito: o .mov do iPhone não toca no Android.
+   * Foto ou vídeo da galeria. A foto passa pelo mesmo canvas da câmera: é o
+   * que converte o HEIC do iPhone em JPEG e o que aplica o filtro escolhido.
+   * O vídeo vai como veio (decisão da Ju, 17/11): o .mov do iPhone pode não
+   * tocar em todo Android, mas bloquear vídeo da galeria afastava mais gente.
    */
   async function daGaleria(arquivo: File) {
     setErro("");
-    if (!arquivo.type.startsWith("image/")) {
-      setErro("Por enquanto a galeria aceita foto. Vídeo é melhor gravar aqui, para tocar em todo celular.");
+    const problema = storyProblem(arquivo);
+    if (problema) {
+      setErro(problema);
+      return;
+    }
+    if (arquivo.type.startsWith("video/")) {
+      desligar();
+      setVideo2({ url: URL.createObjectURL(arquivo), file: arquivo });
       return;
     }
     const url = URL.createObjectURL(arquivo);
@@ -347,7 +354,7 @@ export function CameraStory({ onClose, onPublish }: { onClose: () => void; onPub
               Galeria
               <input
                 type="file"
-                accept="image/*"
+                accept="image/*,video/*"
                 onChange={(e) => {
                   const f = e.target.files?.[0];
                   e.target.value = "";
@@ -362,10 +369,19 @@ export function CameraStory({ onClose, onPublish }: { onClose: () => void; onPub
               onClick={() => void tirar()}
             />
             <span className="camera-vazio" aria-hidden="true" />
+            <button
+              type="button"
+              className={"camera-gravar" + (gravando ? " gravando" : "")}
+              aria-label={gravando ? "Parar a gravação" : "Gravar um vídeo"}
+              aria-pressed={gravando}
+              onClick={() => (gravando ? pararVideo() : gravarVideo())}
+            >
+              {gravando ? "Parar" : "Gravar"}
+            </button>
           </div>
           <p className="small-note">
-            Foto ou vídeo de até {SEGUNDOS_DE_VIDEO} segundos. Some em 1 hora — é o agora, não o
-            álbum da semana.
+            Toque no botão para foto, em Gravar para vídeo de até {SEGUNDOS_DE_VIDEO} segundos.
+            Some em 1 hora — é o agora, não o álbum da semana.
           </p>
         </>
       ) : (

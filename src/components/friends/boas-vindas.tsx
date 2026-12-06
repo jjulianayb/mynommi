@@ -152,10 +152,9 @@ export function BoasVindas({ me, aoFechar }: { me: string; aoFechar: () => void 
                 {fotoErro}
               </p>
             )}
+            {/* A foto é obrigatória (decisão da Ju, 17/11): sem "Agora não"
+                neste passo. Quem já enviou segue adiante. */}
             <div className="cd-acoes">
-              <Button variant="ghost" onClick={avancar}>
-                Agora não
-              </Button>
               {fotoOk && (
                 <Button onClick={avancar}>
                   Continuar
@@ -296,7 +295,7 @@ export function BoasVindas({ me, aoFechar }: { me: string; aoFechar: () => void 
           </section>
         )}
 
-        {passo < 4 && (
+        {passo > 0 && passo < 4 && (
           <button
             type="button"
             className="apresentacao-depois"

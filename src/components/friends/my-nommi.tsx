@@ -16,6 +16,7 @@ import { figurinhaDe } from "@/lib/figurinhas";
 import { EscolherFundo } from "./escolher-fundo";
 import { FotoInstantanea } from "./foto-instantanea";
 import { CameraStory } from "./camera-story";
+import { ProfileStoryRing } from "./stories-strip";
 import { useStories } from "@/lib/stories";
 import { apagarFotoAntiga, enviarFotoDePerfil } from "@/lib/foto-perfil";
 import { saveCloudProfile } from "@/lib/real-profiles";
@@ -136,13 +137,15 @@ export function MyNommi({ me }: { me: string }) {
 
       <div className="mynommi-topo">
         <span className="mynommi-foto-wrap">
-          {mostraAroPro(seloMe) ? (
-            <AroPro>
+          <ProfileStoryRing me={me} authorId={me} nome={pagina.nickname}>
+            {mostraAroPro(seloMe) ? (
+              <AroPro>
+                <Face avatar={pagina.avatar} nome={pagina.nickname} foco={pagina.fotoFoco} />
+              </AroPro>
+            ) : (
               <Face avatar={pagina.avatar} nome={pagina.nickname} foco={pagina.fotoFoco} />
-            </AroPro>
-          ) : (
-            <Face avatar={pagina.avatar} nome={pagina.nickname} foco={pagina.fotoFoco} />
-          )}
+            )}
+          </ProfileStoryRing>
           <FotoInstantanea
             onPronta={async (jpeg) => {
               // Atalho direto: troca a foto sem passar pelo Editar. Mesmo

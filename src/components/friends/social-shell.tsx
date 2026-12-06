@@ -79,30 +79,40 @@ function GateFoto({ me }: { me: string }) {
   );
 }
 
-/** Lembrete para quem já usava a nommi antes da regra: dispensável, sem bloqueio. */
+/** Lembrete para quem já usava a nommi antes da regra: dispensável, mas volta
+ *  depois de uns dias (pedido da Ju, 17/11: quem entrou sem foto deve ser
+ *  lembrada de colocar foto e completar o perfil, sem bloquear o uso). */
+const DIAS_DO_LEMBRETE_FOTO = 3;
 function LembreteFoto({ me }: { me: string }) {
   const chave = `nommi-lembrete-foto-${me}`;
-  const [dispensado, setDispensado] = useState(
-    () => typeof localStorage !== "undefined" && localStorage.getItem(chave) === "1",
-  );
-  if (dispensado) return null;
+  const [dispensadoAte, setDispensadoAte] = useState<number>(() => {
+    if (typeof localStorage === "undefined") return 0;
+    const bruto = localStorage.getItem(chave);
+    if (!bruto) return 0;
+    // Formato antigo guardava "1" para sempre: trata como dispensado ontem,
+    // para o lembrete voltar no ritmo novo.
+    if (bruto === "1") return Date.now() - 24 * 60 * 60 * 1000;
+    return Number(bruto) || 0;
+  });
+  if (dispensadoAte > Date.now()) return null;
   return (
     <div className="foto-lembrete" role="status">
       <p>
         <Icon name="image" />
-        Coloque uma foto sua: perfil com foto recebe muito mais conversa.
+        Coloque uma foto sua e complete seu perfil: perfil com foto recebe muito mais conversa.
       </p>
       <div className="foto-lembrete-acoes">
         <Button asChild size="sm">
-          <Link to="/perfil">Enviar foto</Link>
+          <Link to="/perfil">Completar perfil</Link>
         </Button>
         <Button
           type="button"
           variant="ghost"
           size="sm"
           onClick={() => {
-            localStorage.setItem(chave, "1");
-            setDispensado(true);
+            const ate = Date.now() + DIAS_DO_LEMBRETE_FOTO * 24 * 60 * 60 * 1000;
+            localStorage.setItem(chave, String(ate));
+            setDispensadoAte(ate);
           }}
         >
           Agora não

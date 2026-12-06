@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { SemFoto, Avatar, Icon } from "./art";
 import { ChatSticker, ChatStickerTray } from "./chat-stickers";
+import { QuebraGelo } from "./quebra-gelo";
 import { Esqueleto, EmptyState } from "./surfaces";
 import { PippoRosto } from "./pippo";
 import { enviarFigurinhaCriada } from "@/lib/figurinha-envio";
@@ -90,11 +91,13 @@ export function DirectChat({
   outroId,
   nickname,
   avatar,
+  emComum = [],
 }: {
   me: string;
   outroId: string;
   nickname: string;
   avatar: string;
+  emComum?: string[];
 }) {
   const { messages, ready, send, reload } = useConversa(me, outroId);
   const [text, setText] = useState("");
@@ -102,6 +105,7 @@ export function DirectChat({
   const [busy, setBusy] = useState(false);
   const [erro, setErro] = useState("");
   const end = useRef<HTMLDivElement>(null);
+  const campo = useRef<HTMLInputElement>(null);
   useEffect(() => {
     end.current?.scrollIntoView({ block: "nearest" });
   }, [messages.length]);
@@ -139,9 +143,19 @@ export function DirectChat({
       ) : (
         <div className="message-list">
           {messages.length === 0 && (
-            <p className="small-note chat-first">
-              Vocês ainda não conversaram. Que tal combinar um café?
-            </p>
+            <>
+              <p className="small-note chat-first">
+                Vocês ainda não conversaram. Que tal combinar um café?
+              </p>
+              <QuebraGelo
+                nome={nickname}
+                emComum={emComum}
+                onEscolher={(t) => {
+                  setText(t);
+                  campo.current?.focus();
+                }}
+              />
+            </>
           )}
           {messages.map((m: DirectMessage) => {
             const dia = dayLabel(m.createdAt);
@@ -201,6 +215,7 @@ export function DirectChat({
           maxLength={MAX_MESSAGE}
           value={text}
           placeholder="Escreva uma mensagem"
+          ref={campo}
           onChange={(e) => setText(e.target.value)}
         />
         <Button size="icon" aria-label="Enviar mensagem" disabled={!text.trim() || busy}>

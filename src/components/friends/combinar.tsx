@@ -232,6 +232,11 @@ export function Combinar({ me }: { me: string }) {
           Ver mais pessoas
         </Button>
       </div>
+      <p className="deu-match-sub">
+        {deuMatch.emComum.length > 0
+          ? `Sem ideia para começar? ${deuMatch.emComum[0]} é assunto garantido entre vocês. A conversa já abre com sugestões.`
+          : "A conversa já abre com sugestões de primeira mensagem."}
+      </p>
     </section>
   );
 

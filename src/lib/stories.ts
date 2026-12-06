@@ -72,15 +72,21 @@ export function tipoDoStory(type: string): string {
  * arquivo subia com extensão que não corresponde ao conteúdo.
  */
 export function storyPath(userId: string, type: string, now = Date.now()) {
-  const ext = type.startsWith("video/")
-    ? tipoDoStory(type) === "video/webm"
-      ? "webm"
-      : "mp4"
-    : type === "image/png"
-      ? "png"
-      : type === "image/webp"
-        ? "webp"
-        : "jpg";
+  const ext = type === "video/webm"
+    ? "webm"
+    : type.startsWith("video/")
+      ? "mp4"
+        : type === "image/png"
+          ? "png"
+          : type === "image/webp"
+            ? "webp"
+            : type === "image/gif"
+              ? "gif"
+              : type === "image/heic" || type === "image/heif"
+                ? "heic"
+                : type === "image/avif"
+                  ? "avif"
+                  : "jpg";
   return `${userId}/${now}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
 }
 

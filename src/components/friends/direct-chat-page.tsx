@@ -12,18 +12,32 @@ export function DirectChatPage({ id }: { id: string }) {
   const { cloudUser, demoMode } = useDemoSession();
   const real = !!cloudUser && !demoMode;
   const [quem, setQuem] = useState<{ nickname: string; avatar_url: string } | null>(null);
+  const [emComum, setEmComum] = useState<string[]>([]);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
     if (!real) return;
     void supabase
       .from("profiles")
-      .select("nickname,avatar_url")
+      .select("nickname,avatar_url,interests")
       .eq("id", id)
       .maybeSingle()
       .then(async ({ data }) => {
         if (data) {
-          setQuem(data as { nickname: string; avatar_url: string });
+          const d = data as { nickname: string; avatar_url: string; interests: string[] | null };
+          setQuem(d);
+          // Interesses em comum alimentam o quebra-gelo da primeira mensagem.
+          if (d.interests?.length && cloudUser) {
+            const { data: eu } = await supabase
+              .from("profiles")
+              .select("interests")
+              .eq("id", cloudUser.id)
+              .maybeSingle();
+            const meus = new Set(
+              ((eu as { interests: string[] | null } | null)?.interests ?? []).map((i) => i),
+            );
+            setEmComum(d.interests.filter((i) => meus.has(i)));
+          }
           setReady(true);
           return;
         }
@@ -70,6 +84,7 @@ export function DirectChatPage({ id }: { id: string }) {
       outroId={id}
       nickname={quem.nickname || "nommi"}
       avatar={enderecoDaImagem(quem.avatar_url || "")}
+      emComum={emComum}
     />
   );
 }

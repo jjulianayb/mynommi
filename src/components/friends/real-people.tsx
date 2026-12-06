@@ -12,6 +12,7 @@ import { usePeopleSearch, usePublicProfile, type PublicProfile } from "@/lib/rea
 import { rotuloEstadoCivil, iconeEstadoCivil } from "@/lib/pagina-pessoal";
 import { useSeloDe, mostraAroPro } from "@/lib/embaixadora";
 import { StatsLine, FollowButton, WallPanel, Feed, SafetyMenu } from "./social-feed";
+import { ProfileStoryRing } from "./stories-strip";
 import { Selos } from "./selos";
 import { MeuVideo, VideosDeAmigos } from "./videos-do-perfil";
 import { MOSTRAR_SECOES_DE_AMIGOS } from "@/lib/flags";
@@ -154,13 +155,15 @@ export function PublicNommi({ id }: { id: string }) {
         </Link>
       </Button>
       <div className="profile-info">
-        {mostraAroPro(selo) ? (
-          <AroPro>
+        <ProfileStoryRing me={cloudUser!.id} authorId={profile.id} nome={profile.nickname}>
+          {mostraAroPro(selo) ? (
+            <AroPro>
+              <Face p={profile} size={108} />
+            </AroPro>
+          ) : (
             <Face p={profile} size={108} />
-          </AroPro>
-        ) : (
-          <Face p={profile} size={108} />
-        )}
+          )}
+        </ProfileStoryRing>
         <div className="profile-name">
           {/* Idade só aparece se a pessoa escolheu mostrar (mostrar_idade). */}
           <h1>

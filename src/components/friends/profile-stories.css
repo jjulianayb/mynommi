@@ -1,0 +1,21 @@
+/* Anel de story no perfil (pedido da Ju, 17/11): reusa o gradiente de
+   .story-ring do styles.css; aqui só o botão que abraça o avatar. */
+.perfil-story-btn {
+  display: inline-flex;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-radius: 50%;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+}
+.perfil-story-btn .story-ring > img,
+.perfil-story-btn .story-ring > span,
+.perfil-story-btn .story-ring > div {
+  border-radius: 50%;
+  border: 3px solid var(--card, #fff);
+  display: block;
+}

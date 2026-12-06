@@ -1,0 +1,47 @@
+/* Quebra-gelo da conversa a sós (pedido da Ju, 17/11): sugestões de primeira
+   mensagem no estilo Tinder/Bumble. Cores só da paleta da marca. */
+.quebra-gelo {
+  margin: 0 0 10px;
+  padding: 14px;
+  border: 1.5px dashed var(--primary);
+  border-radius: 16px;
+  background: var(--butter, #f7f0de);
+}
+.quebra-gelo .quebra-gelo-titulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--teal, #075e3b);
+}
+.quebra-gelo-titulo .friend-icon,
+.quebra-gelo-titulo svg {
+  width: 18px;
+  height: 18px;
+  color: var(--primary, #007e46);
+}
+.quebra-gelo-chips {
+  display: grid;
+  gap: 8px;
+}
+.quebra-gelo-chip {
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--primary, #007e46);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--foreground, #2e2e2e);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.quebra-gelo-chip:active {
+  transform: scale(0.98);
+}
+.quebra-gelo .quebra-gelo-outras {
+  margin-top: 8px;
+  color: var(--teal, #075e3b);
+}

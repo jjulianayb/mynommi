@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { SemFoto, Avatar, Icon } from "./art";
 import { Sheet } from "./surfaces";
 import { CameraStory } from "./camera-story";
 import { useStories, timeLeft, type Story, type StoryGroup } from "@/lib/stories";
+import "./profile-stories.css";
 
 function Face({ name, avatar, size = 56 }: { name: string; avatar: string; size?: number }) {
   if (avatar) return <img className="story-face" src={avatar} alt="" width={size} height={size} />;
@@ -83,8 +84,54 @@ export function StoriesStrip({ me, nickname }: { me: string; nickname: string })
   );
 }
 
+/**
+ * Anel de story no perfil (pedido da Ju, 17/11): o story de uma pessoa ganha
+ * porta de entrada no perfil dela, como no Instagram — antes só existia a
+ * fita do Início, e quem entrava no perfil procurando o story não achava.
+ * Sem story no ar, o avatar fica exatamente como sempre foi.
+ */
+export function ProfileStoryRing({
+  me,
+  authorId,
+  nome,
+  children,
+}: {
+  me: string;
+  authorId: string;
+  nome: string;
+  children: ReactNode;
+}) {
+  const { groups, markSeen, remove } = useStories(me);
+  const [open, setOpen] = useState(false);
+  const group = groups.find((g) => g.authorId === authorId);
+  if (!group) return <>{children}</>;
+  return (
+    <>
+      <button
+        type="button"
+        className="perfil-story-btn"
+        aria-label={group.mine ? "Ver o seu story" : "Ver stories de " + nome}
+        onClick={() => setOpen(true)}
+      >
+        <span className={"story-ring " + (group.allSeen ? "seen" : "viva")}>{children}</span>
+      </button>
+      {open && (
+        <StoryViewer
+          group={group}
+          onClose={() => setOpen(false)}
+          onSeen={markSeen}
+          onRemove={async (s) => {
+            await remove(s);
+            setOpen(false);
+          }}
+        />
+      )}
+    </>
+  );
+}
+
 /** Tela cheia, um story por vez, com barrinhas em cima. */
-function StoryViewer({
+export function StoryViewer({
   group,
   onClose,
   onSeen,

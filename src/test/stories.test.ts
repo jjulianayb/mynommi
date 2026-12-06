@@ -43,6 +43,10 @@ describe("stories", () => {
     expect(storyKind("image/webp")).toBe("foto");
     expect(storyPath("u1", "image/png", 1000).startsWith("u1/1000-")).toBe(true);
     expect(storyPath("u1", "video/mp4", 1000).endsWith(".mp4")).toBe(true);
+    // Vídeo sobe anunciado como mp4 (menos webm) e a extensão acompanha; HEIC guarda a dele.
+    expect(storyPath("u1", "video/quicktime", 1000).endsWith(".mp4")).toBe(true);
+    expect(storyPath("u1", "image/heic", 1000).endsWith(".heic")).toBe(true);
+    expect(storyPath("u1", "image/avif", 1000).endsWith(".avif")).toBe(true);
   });
   it("diz quanto falta para sumir", () => {
     const now = Date.parse("2026-10-20T12:00:00Z");
