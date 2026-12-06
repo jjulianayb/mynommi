@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { SemFoto } from "./art";
-import { EmptyState, Sheet } from "./surfaces";
+import { Esqueleto, EmptyState, Sheet } from "./surfaces";
 import { enderecoDaImagem } from "@/lib/covers";
 import {
   TITULO_VINCULO,
@@ -39,7 +39,7 @@ export function VinculosSheet({
   const { pessoas, pronto } = useVinculos(me, tipo);
   return (
     <Sheet title={TITULO_VINCULO[tipo]} onClose={onClose}>
-      {!pronto && <EmptyState title="Carregando..." text="" />}
+      {!pronto && <Esqueleto tipo="conversa" />}
       {pronto && pessoas.length === 0 && (
         <EmptyState title="Ninguém por aqui ainda." text={VAZIO_VINCULO[tipo]} />
       )}

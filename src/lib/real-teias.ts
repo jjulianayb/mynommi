@@ -24,6 +24,9 @@ export type RealTeiaRow = {
   who_posts?: string;
   i_can_post?: boolean;
   i_am_creator?: boolean;
+  /* A pessoa tem o título de embaixadora e participa desta tribo (0073):
+     pode trocar a capa, como a criadora. */
+  i_am_embaixadora?: boolean;
   goal?: number | null;
   starts_at?: string | null;
   capacity?: number | null;

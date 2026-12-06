@@ -1,3 +1,4 @@
+import "./fluidez.css";
 import { CommunityDetail } from "./community-detail";
 import { useDemoSession } from "./session";
 import { useSharedTeia } from "@/lib/shared-teias";
@@ -17,11 +18,16 @@ import { InstallBanner } from "./install-banner";
 import { StoriesStrip } from "./stories-strip";
 import { VitrineTop, MatchCards } from "./home-vitrine";
 import { DirectConversations } from "./direct-chat";
+import { CapaTribo, paraSugerida } from "./descobrir-tribos";
 import { TribeSecrets } from "./tribe-secrets";
 import { Chegada } from "./chegada";
 import { PresencaDoRole } from "./presenca";
 import { useChegada, faseDaTribo } from "@/lib/chegada";
 import { CoverEditor } from "./cover-editor";
+import { AjustarEnquadramento } from "./enquadrar";
+import { CENTRO, paraCss, type Enquadramento } from "@/lib/enquadrar";
+import { isPreset } from "@/lib/covers";
+import { supabase } from "@/integrations/supabase/client";
 import { useTeiaCovers } from "@/lib/covers";
 import { useRoles } from "@/lib/roles";
 import { Combinar, PessoasParaVoce } from "./combinar";
@@ -35,8 +41,8 @@ import { PeopleSearch } from "./real-people";
 import { momentPhoto } from "@/lib/friends-photos";
 import { OpenerSuggest } from "./opener-suggest";
 import { ProfileModeBadge, FirstMeetNotice } from "./privacy";
-import { useState, useEffect, useRef, type ReactNode } from "react";
-import { Esqueleto, EmptyState, BrandMark } from "./surfaces";
+import { useState, useEffect, useRef, useCallback, type ReactNode } from "react";
+import { AoAproximar, Esqueleto, EmptyState, BrandMark } from "./surfaces";
 import { Link, useNavigate, useLocation } from "@tanstack/react-router";
 import {
   hasSharedTeia,
@@ -401,7 +407,9 @@ export function Home() {
       </div>
       {(filter === "Todas" || filter === "Eventos") &&
         (realHome ? (
-          <Lembrancas ativo={realHome} />
+          <AoAproximar>
+            <Lembrancas ativo={realHome} />
+          </AoAproximar>
         ) : (
           <section className="home-section">
             <div className="section-heading">
@@ -426,7 +434,11 @@ export function Home() {
             </div>
           </section>
         ))}
-      {(filter === "Todas" || filter === "Tribos") && <MinhasTribos ativo={realHome} />}
+      {(filter === "Todas" || filter === "Tribos") && (
+        <AoAproximar tipo="conversa">
+          <MinhasTribos ativo={realHome} />
+        </AoAproximar>
+      )}
       {(filter === "Todas" || filter === "Tribos") && (
         <section className="home-section">
           <div className="section-heading">
@@ -438,7 +450,7 @@ export function Home() {
           </div>
           {suggested.length ? (
             <div className="home-teia-list">
-              {suggested.map((t) => {
+              {suggested.slice(0, 2).map((t) => {
                 const m = isMember(state, t.id);
                 return (
                   <article className="home-teia-card" key={t.id}>
@@ -529,7 +541,9 @@ export function Home() {
               <Icon name="arrow" />
             </Link>
           </div>
-          <RolesList me={cloudUser!.id} nickname={state.nickname || "nommi"} />
+          <AoAproximar>
+            <RolesList me={cloudUser!.id} nickname={state.nickname || "nommi"} />
+          </AoAproximar>
         </section>
       )}
       {realHome && (filter === "Todas" || filter === "Amizade" || filter === "Tribos") && (
@@ -541,12 +555,14 @@ export function Home() {
               <Icon name="plus" />
             </Link>
           </div>
-          <Feed
-            me={cloudUser!.id}
-            nickname={state.nickname || "nommi"}
-            emptyTitle="Seu início ainda está quieto."
-            emptyText="Siga pessoas, entre numa tribo ou publique algo para começar."
-          />
+          <AoAproximar>
+            <Feed
+              me={cloudUser!.id}
+              nickname={state.nickname || "nommi"}
+              emptyTitle="Seu início ainda está quieto."
+              emptyText="Siga pessoas, entre numa tribo ou publique algo para começar."
+            />
+          </AoAproximar>
         </section>
       )}
       {question && (
@@ -616,25 +632,46 @@ function RadarPorta() {
 export function Discover() {
   const { cloudUser, demoMode: dm } = useDemoSession();
   const [busca, setBusca] = useState("");
-  if (cloudUser && !dm)
+  // Auditoria de 03/12: texto explicativo e a busca grande só na primeira
+  // visita. Depois disso o cartão sobe e a busca fica recolhida no detalhe.
+  const [primeiraVez] = useState(() => {
+    try {
+      return !window.localStorage.getItem("nommi-descobrir-viu");
+    } catch {
+      return true;
+    }
+  });
+  useEffect(() => {
+    try {
+      window.localStorage.setItem("nommi-descobrir-viu", "1");
+    } catch {
+      /* sem armazenamento: a explicação aparece de novo, sem problema */
+    }
+  }, []);
+  if (cloudUser && !dm) {
+    const campoBusca = (
+      <label className="search-field">
+        <Icon name="users" />
+        <input
+          className="input"
+          type="search"
+          value={busca}
+          onChange={(e) => setBusca(e.target.value)}
+          placeholder="Buscar por apelido ou cidade"
+          aria-label="Buscar nommi por apelido ou cidade"
+          maxLength={40}
+        />
+      </label>
+    );
     return (
       <>
         <Title title="Encontre sua tribo" />
-        <p className="intro">
-          Gente que combina com você, pelo que vocês têm em comum. Quando o sim é dos dois lados, a conversa abre.
-        </p>
-        <label className="search-field">
-          <Icon name="users" />
-          <input
-            className="input"
-            type="search"
-            value={busca}
-            onChange={(e) => setBusca(e.target.value)}
-            placeholder="Buscar por apelido ou cidade"
-            aria-label="Buscar nommi por apelido ou cidade"
-            maxLength={40}
-          />
-        </label>
+        {primeiraVez && (
+          <p className="intro">
+            Gente que combina com você, pelo que vocês têm em comum. Quando o sim é dos dois lados, a conversa abre.
+          </p>
+        )}
+        {primeiraVez && campoBusca}
         {busca.trim() ? (
           <PeopleSearch userId={cloudUser.id} query={busca} />
         ) : (
@@ -642,6 +679,7 @@ export function Discover() {
             <Combinar me={cloudUser.id} />
             <details className="descobrir-busca">
               <summary>Procurar alguém pelo apelido ou pela cidade</summary>
+              {!primeiraVez && campoBusca}
               <RadarPorta />
               <PeopleSearch userId={cloudUser.id} />
             </details>
@@ -649,6 +687,7 @@ export function Discover() {
         )}
       </>
     );
+  }
   return <DemoDiscover />;
 }
 function DemoDiscover() {
@@ -1277,7 +1316,18 @@ function RealGroups({ userId }: { userId: string }) {
         </p>
         <div className="group-grid">
           {tribosAbertasVisiveis(open, verMaisTribos).map((r) => (
-            <article className="group-card card-vivo" key={r.id}>
+            <article className="group-card card-vivo tribo-com-capa" key={r.id}>
+              {/* Auditoria item 5 (03/12): capa grande, uma frase e o botão de
+                  entrar à vista. Regra, criadora e o texto inteiro ficam na
+                  página da tribo, a um toque daqui. */}
+              <Link
+                to="/grupos/$id"
+                params={{ id: String(r.id) }}
+                className="tribo-capa-card"
+                aria-label={`Abrir a tribo ${r.name}`}
+              >
+                <CapaTribo t={paraSugerida(r)} />
+              </Link>
               <div className="row">
                 <ToneIcon icon={r.kind === "role" ? "pin" : "teia"} tone={r.kind === "role" ? "yellow" : "teal"} />
                 <div>
@@ -1301,12 +1351,6 @@ function RealGroups({ userId }: { userId: string }) {
                 </div>
               </div>
               {r.about && <p className="tribo-about">{r.about}</p>}
-              {r.rule && (
-                <p className="small-note">
-                  <Icon name="lock" /> {r.rule}
-                </p>
-              )}
-              {!r.official && r.creator_nickname && <p className="small-note">Criada por {r.creator_nickname}</p>}
               <div className="group-card-bottom">
                 <BotaoDaPorta
                   me={userId}
@@ -1492,6 +1536,11 @@ export function GroupDetail({ id, boasvindas }: { id: number; boasvindas?: boole
   const shared = useSharedTeia(id, cloud ? (cloudUser?.id ?? null) : null, state.nickname || "nommi");
   const realTeia = useRealTeia(id, cloud && id >= 100000);
   const covers = useTeiaCovers(cloud && id >= 100000 ? id : null);
+  // Reenquadre da capa da tribo (05/12, pedido da Ju): a dona arrasta a capa
+  // como no perfil. O foco vem do useTeiaCovers, que lê cover_x/cover_y.
+  const capaFoco = covers.focoCapa;
+  const [ajustarCapaAgora, setAjustarCapaAgora] = useState(0);
+  const [abrirCapaEditor, setAbrirCapaEditor] = useState(0);
   // Entrou na tribo: daqui para trás está tudo lido, e o Início para de marcar novo.
   useEffect(() => {
     if (cloud && id >= 100000) void marcarTriboVista(id);
@@ -1504,6 +1553,8 @@ export function GroupDetail({ id, boasvindas }: { id: number; boasvindas?: boole
   // nem os pedidos de entrada na própria tribo.
   const amCreator =
     !!cloudUser && (realTeia.row?.i_am_creator === true || realTeia.row?.created_by === cloudUser.id);
+  // Pedido da Ju (05/12): a embaixadora da tribo também troca a capa.
+  const podeTrocarCapa = amCreator || realTeia.row?.i_am_embaixadora === true;
   const navigate = useNavigate();
   const g =
     (cloud && realTeia.row ? { ...toTeia(realTeia.row), members: shared.members.length } : undefined) ??
@@ -1800,15 +1851,33 @@ export function GroupDetail({ id, boasvindas }: { id: number; boasvindas?: boole
           ) : undefined
         }
         coverPath={covers.cover}
+        coverPosition={paraCss(capaFoco)}
+        onCoverClick={podeTrocarCapa && cloudUser ? () => setAbrirCapaEditor(Date.now()) : undefined}
         coverEditor={
-          amCreator && cloudUser ? (
-            <CoverEditor
-              target={{ kind: "teia", teiaId: id, userId: cloudUser.id }}
-              slot="cover"
-              current={covers.cover}
-              onSaved={covers.setCover}
-              label="Trocar capa"
-            />
+          podeTrocarCapa && cloudUser ? (
+            <>
+              <CoverEditor
+                target={{ kind: "teia", teiaId: id, userId: cloudUser.id }}
+                slot="cover"
+                current={covers.cover}
+                onSaved={covers.setCover}
+                label="Trocar capa"
+                onUploaded={() => setAjustarCapaAgora(Date.now())}
+                abrirSinal={abrirCapaEditor}
+              />
+              {covers.cover && !isPreset(covers.cover) && (
+                <AjustarEnquadramento
+                  me={cloudUser.id}
+                  teiaId={id}
+                  alvo="capa"
+                  imagem={covers.cover}
+                  valor={capaFoco}
+                  onSalvo={() => void covers.reload()}
+                  autoAbrir={ajustarCapaAgora > 0}
+                  onAutoFechou={() => setAjustarCapaAgora(0)}
+                />
+              )}
+            </>
           ) : undefined
         }
         posts={

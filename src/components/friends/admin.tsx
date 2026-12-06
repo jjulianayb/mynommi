@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { Icon } from "./art";
-import { EmptyState } from "./surfaces";
+import { Esqueleto, EmptyState } from "./surfaces";
 import { useDemoSession } from "./session";
 import { Moderacao } from "./moderacao";
 import { Numeros } from "./numeros";
@@ -203,7 +203,7 @@ export function Admin() {
       ) : tab === "Denúncias" ? (
         <Moderacao souAdmin={isAdmin} />
       ) : loading ? (
-        <p className="small-note">Carregando…</p>
+        <Esqueleto tipo="conversa" />
       ) : (
         <div className="activity-list">
           {tab === "Empresas" &&

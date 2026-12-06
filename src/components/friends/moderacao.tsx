@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Icon } from "./art";
-import { EmptyState } from "./surfaces";
+import { Esqueleto, EmptyState } from "./surfaces";
 import { useFriends } from "./store";
 import { useModeracao, motivoEmPalavras, urgencia, type StatusDenuncia } from "@/lib/moderacao";
 import { timeAgo } from "@/lib/posts";
@@ -61,7 +61,7 @@ export function Moderacao({ souAdmin }: { souAdmin: boolean }) {
       </div>
 
       {!ready ? (
-        <p className="small-note">Carregando…</p>
+        <Esqueleto tipo="conversa" />
       ) : fila.length === 0 ? (
         <EmptyState
           title="Nenhuma denúncia nesta lista."

@@ -58,7 +58,13 @@ export function StoriesStrip({ me, nickname }: { me: string; nickname: string })
             </button>
           ))}
         {groups.length === 0 && (
-          <p className="small-note stories-empty">Ninguém publicou story ainda. Comece você.</p>
+          <button type="button" className="stories-convite" onClick={() => setPosting(true)}>
+            <span>
+              Ninguém publicou ainda.
+              <b>Mostre um pedacinho do seu dia.</b>
+            </span>
+            <Icon name="arrow" />
+          </button>
         )}
       </section>
       {open && (

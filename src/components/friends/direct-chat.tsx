@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { SemFoto, Avatar, Icon } from "./art";
 import { ChatSticker, ChatStickerTray } from "./chat-stickers";
 import { Esqueleto, EmptyState } from "./surfaces";
+import { PippoRosto } from "./pippo";
 import { enviarFigurinhaCriada } from "@/lib/figurinha-envio";
 import {
   useConversas,
@@ -29,17 +30,34 @@ export function DirectConversations({ me }: { me: string }) {
   if (!ready) return <Esqueleto tipo="conversa" />;
   if (!conversas.length)
     return (
-      <EmptyState
-        title="Você ainda não tem com quem conversar aqui."
-        text="A conversa a sós abre quando vocês viram amizade. Procure pessoas e envie um pedido."
-      >
-        <Button asChild>
-          <Link to="/descobrir">
-            <Icon name="spark" />
-            Encontrar pessoas
-          </Link>
-        </Button>
-      </EmptyState>
+      <>
+        {/* Item 7 da auditoria (03/12): a tela vazia não pode só mandar a
+            pessoa para a Descobrir; o Pippo puxa a conversa e sugere caminhos. */}
+        <section className="pippo-chama">
+          <PippoRosto altura={64} />
+          <p>
+            <b>Pippo:</b> conversa boa começa com um oi. Eu acho com quem: procure alguém na
+            Descobrir ou entre numa tribo, que a conversa abre aqui.
+          </p>
+        </section>
+        <EmptyState
+          title="Você ainda não tem com quem conversar aqui."
+          text="A conversa a sós abre quando vocês viram amizade. Procure pessoas e envie um pedido."
+        >
+          <Button asChild>
+            <Link to="/descobrir">
+              <Icon name="spark" />
+              Encontrar pessoas
+            </Link>
+          </Button>
+          <Button asChild variant="secondary">
+            <Link to="/grupos" hash="teias-abertas">
+              <Icon name="users" />
+              Entrar numa tribo
+            </Link>
+          </Button>
+        </EmptyState>
+      </>
     );
   return (
     <div className="conversation-list">

@@ -1721,6 +1721,7 @@ export type Database = {
           figurinha: string
           going_count: number
           i_am_creator: boolean
+          i_am_embaixadora: boolean
           i_am_going: boolean
           i_am_member: boolean
           i_can_post: boolean

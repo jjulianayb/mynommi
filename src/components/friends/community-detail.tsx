@@ -7,6 +7,7 @@ import { momentPhoto } from "@/lib/friends-photos";
 import type { Tribo } from "@/lib/tribos";
 import { people } from "@/lib/friends-data";
 import { coverStyle } from "@/lib/covers";
+import { capaAbstrata } from "./descobrir-tribos";
 import "./abas-da-tribo.css";
 
 function communityPhoto(tribo: Tribo) {
@@ -104,7 +105,9 @@ export function CommunityDetail({
   firstMessage,
   posts,
   coverPath,
+  coverPosition,
   coverEditor,
+  onCoverClick,
   pedidos,
   secrets,
   identidade,
@@ -124,7 +127,11 @@ export function CommunityDetail({
   firstMessage?: string | undefined;
   posts?: ReactNode;
   coverPath?: string;
+  /** Posição do enquadre da capa (ex.: "30% 70%"), quando a dona ajustou. */
+  coverPosition?: string;
   coverEditor?: ReactNode;
+  /** Toque direto na capa para trocar (só aparece para quem pode editar). */
+  onCoverClick?: (() => void) | undefined;
   pedidos?: ReactNode;
   secrets?: ReactNode;
   /** Missão, valores e visão, quando a dona escreveu. */
@@ -140,12 +147,33 @@ export function CommunityDetail({
   const memberCount = demoMode ? tribo.members : members.length;
   return (
     <div className="community-detail">
-      <div className="community-cover" style={coverPath ? coverStyle(coverPath) : undefined}>
-        {!coverPath && <img src={communityPhoto(tribo)} alt="Capa ilustrativa da tribo" />}
+      <div
+        className={"community-cover" + (onCoverClick ? " tocavel" : "")}
+        style={coverPath ? { ...coverStyle(coverPath), ...(coverPosition ? { backgroundPosition: coverPosition } : {}) } : undefined}
+        {...(onCoverClick
+          ? {
+              role: "button",
+              tabIndex: 0,
+              "aria-label": "Trocar a capa da tribo",
+              onClick: onCoverClick,
+              onKeyDown: (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  onCoverClick();
+                }
+              },
+            }
+          : {})}
+      >
+        {!coverPath && <img src={capaAbstrata(tribo.name)} alt="Capa ilustrativa da tribo" />}
         {!coverPath && (
           <span className="community-cover-caption">{demoMode ? "Apresentação" : "Imagem ilustrativa"}</span>
         )}
-        {coverEditor && <span className="community-cover-edit">{coverEditor}</span>}
+        {coverEditor && (
+          <span className="community-cover-edit" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+            {coverEditor}
+          </span>
+        )}
       </div>
       {pedidos}
       <section className="community-summary">

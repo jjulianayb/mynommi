@@ -395,7 +395,7 @@ export function MyFriends() {
         </Button>
       </EmptyState>
     );
-  if (!con.ready) return <p className="small-note">Carregando…</p>;
+  if (!con.ready) return <Esqueleto tipo="conversa" />;
   const name = (id: string) => people[id]?.nickname || "Um nommi";
   const face = (id: string) => (people[id] ? <Face p={people[id]} size={48} /> : <SemFoto size={48} />);
   const received = con.rows.filter((r) => r.status === "pendente" && r.addressee_id === me);

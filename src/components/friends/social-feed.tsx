@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { SemFoto, Avatar, Icon, Sticker, StickerPicker } from "./art";
-import { Sheet, EmptyState } from "./surfaces";
+import { Esqueleto, Sheet, EmptyState } from "./surfaces";
 import { useFriends } from "./store";
 import {
   usePosts,
@@ -463,7 +463,7 @@ export function Feed({
   emptyText?: string;
 }) {
   const { posts, ready, react, remove } = usePosts(me, scope);
-  if (!ready) return <p className="small-note">Carregando posts…</p>;
+  if (!ready) return <Esqueleto tipo="cartoes" />;
   if (!posts.length) return <EmptyState title={emptyTitle} text={emptyText} />;
   return (
     <div className="feed-list">
@@ -728,7 +728,7 @@ export function RolesList({
 }) {
   const { roles, ready, toggleGoing } = useRoles(me);
   const list = filter ? roles.filter(filter) : roles;
-  if (!ready) return <p className="small-note">Carregando rolês…</p>;
+  if (!ready) return <Esqueleto tipo="cartoes" />;
   if (!list.length)
     return (
       <EmptyState title="Nenhum rolê por aqui ainda." text="Proponha um plano e veja quem topa." />

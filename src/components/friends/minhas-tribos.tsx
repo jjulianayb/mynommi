@@ -20,7 +20,21 @@ export function MinhasTribos({ ativo }: { ativo: boolean }) {
   const { tribos, ready } = useMinhasTribos(ativo);
   if (!ativo) return null;
   if (!ready) return <Esqueleto tipo="conversa" />;
-  if (tribos.length === 0) return null;
+  if (tribos.length === 0)
+    return (
+      <section className="home-section" data-tour="minhas-tribos">
+        <div className="section-heading">
+          <h2>Suas tribos</h2>
+        </div>
+        <div className="tribo-vazia">
+          <p>Quando você entrar numa tribo, ela aparece aqui, com a última conversa.</p>
+          <Link to="/grupos" className="section-link">
+            Explorar tribos
+            <Icon name="arrow" />
+          </Link>
+        </div>
+      </section>
+    );
 
   return (
     <section className="home-section" data-tour="minhas-tribos">
