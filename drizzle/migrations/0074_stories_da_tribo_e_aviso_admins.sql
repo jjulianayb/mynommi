@@ -1,3 +1,8 @@
+-- Conferida em 06/12 contra o banco vivo (somente leitura): as funcoes can_view_story
+-- e aviso_entrou la sao as versoes antigas, com a mesma assinatura destas; o gatilho
+-- entrou_avisa em teia_members ja existe; teia_members(teia_key,user_id),
+-- user_roles(user_id,role com valor admin) e teias(id,created_by,name) existem.
+-- NAO aplicada: depende do pode da Ju. Vai depois da 0073 (embaixadora).
 -- Story "Para quem me segue" chega também em quem divide tribo com a autora
 -- (decisão da Ju, 17/11): a tribo é onde a amizade começa, então quem já
 -- divide uma pode ver. Quem bloqueou continua de fora.
