@@ -23,6 +23,7 @@ import { Icon, SemFoto, AroPro } from "./art";
 import { Esqueleto, EmptyState } from "./surfaces";
 import { BannerTribos, TrilhoMinhasTribos } from "./descobrir-tribos";
 import { SafetyMenu } from "./social-feed";
+import { QuemQuer } from "./quem-quer";
 import { useFriends } from "./store";
 
 const CONFETE = [
@@ -376,14 +377,22 @@ export function Combinar({ me }: { me: string }) {
       {faixaProcurando}
       {faixaFiltros}
 
-      {curiosidade > 0 && (
-        <p className="combinar-curiosidade">
-          <Icon name="eye" />
-          {curiosidade === 1
-            ? "1 pessoa já disse que quer te conhecer"
-            : `${curiosidade} pessoas já disseram que querem te conhecer`}
-        </p>
-      )}
+      {curiosidade > 0 &&
+        (doDia?.pro ? (
+          <p className="combinar-curiosidade">
+            <Icon name="eye" />
+            {curiosidade === 1
+              ? "1 pessoa já disse que quer te conhecer"
+              : `${curiosidade} pessoas já disseram que querem te conhecer`}
+          </p>
+        ) : (
+          <QuemQuer
+            count={curiosidade}
+            pessoas={fila
+              .filter((p) => p.jaMeCurtiu)
+              .map((p) => ({ nome: p.nome, avatar: p.avatar }))}
+          />
+        ))}
 
       {/* Carrossel de pessoas com profundidade: a carta do centro é maior,
           as vizinhas entram inclinadas e mais baixas (mockup da Ju 02/11).
@@ -492,7 +501,7 @@ export function Combinar({ me }: { me: string }) {
 
 /** A primeira coisa da página inicial: gente, e o que vocês têm em comum. */
 export function PessoasParaVoce({ me }: { me: string }) {
-  const { fila, curiosidade, ready } = useCombinar(Boolean(me));
+  const { fila, curiosidade, doDia, ready } = useCombinar(Boolean(me));
   if (!ready || fila.length === 0) return null;
   return (
     <section className="home-section pessoas-para-voce" data-tour="pessoas">
@@ -503,14 +512,22 @@ export function PessoasParaVoce({ me }: { me: string }) {
           <Icon name="arrow" />
         </Link>
       </div>
-      {curiosidade > 0 && (
-        <p className="combinar-curiosidade">
-          <Icon name="eye" />
-          {curiosidade === 1
-            ? "1 pessoa já disse que quer te conhecer."
-            : `${curiosidade} pessoas já disseram que querem te conhecer.`}
-        </p>
-      )}
+      {curiosidade > 0 &&
+        (doDia?.pro ? (
+          <p className="combinar-curiosidade">
+            <Icon name="eye" />
+            {curiosidade === 1
+              ? "1 pessoa já disse que quer te conhecer."
+              : `${curiosidade} pessoas já disseram que querem te conhecer.`}
+          </p>
+        ) : (
+          <QuemQuer
+            count={curiosidade}
+            pessoas={fila
+              .filter((p) => p.jaMeCurtiu)
+              .map((p) => ({ nome: p.nome, avatar: p.avatar }))}
+          />
+        ))}
       <div className="pessoas-strip">
         {fila.slice(0, 8).map((c) => (
           <Link className="pessoa-mini" to="/descobrir" key={c.userId}>
