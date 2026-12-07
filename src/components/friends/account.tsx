@@ -1,3 +1,4 @@
+import { DataNascimento } from "./data-nascimento";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
@@ -285,14 +286,7 @@ export function Account({
             <div className="account-fields">
               <label>
                 Data de nascimento
-                <input
-                  className="input"
-                  type="date"
-                  autoComplete="bday"
-                  value={birthday}
-                  onChange={(e) => setBirthday(e.target.value)}
-                  required
-                />
+                <DataNascimento value={birthday} onChange={setBirthday} idPrefix="ac-nasc" />
               </label>
             </div>
             <p className="small-note">Cidade, foto e interesses você escolhe depois, no seu perfil.</p>
@@ -428,13 +422,7 @@ function CompleteAccount() {
         </label>
         <label>
           Data de nascimento
-          <input
-            className="input"
-            type="date"
-            value={birthday}
-            onChange={(e) => setBirthday(e.target.value)}
-            required
-          />
+          <DataNascimento value={birthday} onChange={setBirthday} idPrefix="ac2-nasc" />
         </label>
         {error && (
           <p role="alert" className="form-error">

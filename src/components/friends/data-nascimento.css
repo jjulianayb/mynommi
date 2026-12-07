@@ -1,0 +1,9 @@
+.data-nascimento {
+  display: grid;
+  grid-template-columns: 0.8fr 1.4fr 1fr;
+  gap: 8px;
+}
+.data-nascimento select.input {
+  min-width: 0;
+  width: 100%;
+}
