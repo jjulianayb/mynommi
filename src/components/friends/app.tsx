@@ -17,6 +17,8 @@ import { Feed, CreatePostForm, RolesList, RoleCard } from "./social-feed";
 import { InstallBanner } from "./install-banner";
 import { StoriesStrip } from "./stories-strip";
 import { VitrineTop, MatchCards } from "./home-vitrine";
+import { QuemQuer } from "./quem-quer";
+import { personPhoto } from "@/lib/friends-photos";
 import { DirectConversations } from "./direct-chat";
 import { CapaTribo, paraSugerida } from "./descobrir-tribos";
 import { TribeSecrets } from "./tribe-secrets";
@@ -390,6 +392,12 @@ export function Home() {
       )}
       {!realHome && (filter === "Todas" || filter === "Amizade") && (
         <MatchCards list={nearby} myInterests={state.interests} />
+      )}
+      {!realHome && (filter === "Todas" || filter === "Amizade") && (
+        <QuemQuer
+          count={Math.min(3, nearby.length)}
+          pessoas={nearby.slice(0, 3).map((p) => ({ nome: p.name, avatar: personPhoto[p.id] }))}
+        />
       )}
       <div className="home-filters" role="tablist" aria-label="Filtrar o início">
         {HOME_FILTERS.map((f) => (

@@ -17,6 +17,7 @@ import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { SemFoto, Avatar, Icon, Sticker, StickerPicker } from "./art";
 import { MATCHES_GRATIS, PERFIS_GRATIS_POR_DIA, PERFIS_PRO_POR_DIA, TRIBOS_PRO } from "@/lib/plano";
+import "./planos.css";
 import { useFriends } from "./store";
 import { PartnerCommunity } from "./business";
 import { PartnerIdeas } from "./meetup-ideas";
@@ -654,43 +655,74 @@ export function Signup() {
   );
 }
 export function Pro() {
+  const [pedido, setPedido] = useState<string | null>(null);
   return (
     <>
       <Heading title="Nommi Pro" />
       <p className="intro">
-        O grátis continua de graça. O Pro é para quem quer mais nommi no mesmo dia.
+        O grátis continua de graça. O Pro e o Premium são para quem quer mais nommi no mesmo dia.
       </p>
-      <div className="activity-list">
-        <article className="activity">
-          <span className="tone-icon teal">
-            <Icon name="teia" />
-          </span>
-          <div>
-            <h3>Grátis</h3>
-            <p>
-              {PERFIS_GRATIS_POR_DIA} perfis por dia no Descobrir · até {MATCHES_GRATIS} matches ·
-              entrar em todas as tribos abertas
-            </p>
-          </div>
+      <div className="planos-lista">
+        <article className="plano-card">
+          <h3>Grátis</h3>
+          <p className="plano-preco">De graça</p>
+          <ul>
+            <li>{PERFIS_GRATIS_POR_DIA} perfis por dia no Descobrir</li>
+            <li>Até {MATCHES_GRATIS} matches</li>
+            <li>Entrar em todas as tribos abertas</li>
+          </ul>
         </article>
-        <article className="activity">
-          <span className="tone-icon yellow">
-            <Icon name="spark" />
-          </span>
-          <div>
-            <h3>Pro</h3>
-            <p>
-              {PERFIS_PRO_POR_DIA} perfis por dia · match sem teto · criar até {TRIBOS_PRO} tribos ·
-              figurinhas do Pippo de graça
-            </p>
-          </div>
+        <article className="plano-card destaque">
+          <h3>
+            <Icon name="crown" />
+            Pro
+          </h3>
+          <p className="plano-preco">
+            {money(19.9)} <span>/ mês</span>
+          </p>
+          <ul>
+            <li>{PERFIS_PRO_POR_DIA} perfis por dia</li>
+            <li>Match sem teto</li>
+            <li>Ver quem já quer ser sua amiga</li>
+            <li>Criar sua própria tribo</li>
+            <li>Figurinhas do Pippo de graça</li>
+            <li>Coroa dourada no perfil</li>
+          </ul>
+          <Button className="wide" onClick={() => setPedido("Pro")}>
+            <Icon name="crown" />
+            Assinar o Pro
+          </Button>
+        </article>
+        <article className="plano-card">
+          <h3>
+            <Icon name="crown" />
+            Premium
+          </h3>
+          <p className="plano-preco">
+            {money(34.9)} <span>/ mês</span>
+          </p>
+          <ul>
+            <li>Tudo do Pro</li>
+            <li>Perfis sem teto no dia</li>
+            <li>Criar até {TRIBOS_PRO} tribos</li>
+            <li>Espiadinha sem contar os minutos</li>
+            <li>Pippins de presente todo mês</li>
+            <li>Destaque nas sugestões</li>
+          </ul>
+          <Button className="wide" variant="secondary" onClick={() => setPedido("Premium")}>
+            Assinar o Premium
+          </Button>
         </article>
       </div>
-      <p className="small-note pro-discreet">
-        A assinatura do Pro ainda não está à venda. Quem já recebeu Pro de presente mantém seus
-        benefícios. Na fila para o Pro: figurinhas personalizáveis, Espiadinha, quem visitou o seu
-        nommi e descontos de anfitriões.
-      </p>
+      {pedido ? (
+        <p className="small-note pro-discreet" role="status">
+          {`Boa escolha! O pagamento do ${pedido} está sendo ligado e o Pippo te avisa quando abrir. O grátis continua valendo normal.`}
+        </p>
+      ) : (
+        <p className="small-note pro-discreet">
+          A cobrança abre em breve. Quem já recebeu Pro de presente mantém seus benefícios.
+        </p>
+      )}
       <Button asChild variant="secondary" className="wide">
         <Link to="/perfil">
           Voltar ao meu nommi
