@@ -1,3 +1,4 @@
+import { DataNascimento, nascimentoCompleto } from "./data-nascimento";
 import { useMemo, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
@@ -845,13 +846,7 @@ function PassoFinal({
       </label>
       <label className="cd-campo">
         Data de nascimento
-        <input
-          className="input"
-          type="date"
-          autoComplete="bday"
-          value={nascimento}
-          onChange={(e) => onNascimento(e.target.value)}
-        />
+        <DataNascimento value={nascimento} onChange={onNascimento} idPrefix="cd-nasc" />
       </label>
       <p className="small-note">O Nommi é para quem tem 18 anos ou mais.</p>
       {erro && (
@@ -861,7 +856,7 @@ function PassoFinal({
       )}
       <div className="cd-acoes">
         <span />
-        <Button disabled={busy || !apelido.trim() || !nascimento} onClick={criar}>
+        <Button disabled={busy || !apelido.trim() || !nascimentoCompleto(nascimento)} onClick={criar}>
           {busy ? "Só um instante…" : "Criar conta"}
           <Icon name="arrow" />
         </Button>
