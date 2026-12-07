@@ -168,12 +168,12 @@ export function Cadastro({
   }
 
   function alternarInteresse(nome: string) {
+    // Sem avanço automático: a pessoa revisa a seleção e toca na seta redonda,
+    // como no happn (referência da Ju, 06/12).
     setInteresses((v) => {
       if (v.some((e) => mesmoInteresse(e, nome))) return v.filter((e) => !mesmoInteresse(e, nome));
       if (v.length >= META_INTERESSES) return v;
-      const novo = [...v, nome];
-      if (novo.length === META_INTERESSES) avancar();
-      return novo;
+      return [...v, nome];
     });
   }
 
@@ -338,18 +338,34 @@ export function Cadastro({
       </div>
     );
 
+  // Passos que podem ser passados (botão "Passar" no topo, estilo happn).
+  const podePassar = passo >= 2 && passo <= 6;
+
   return (
     <div className="cd cd-cheia">
       <div className="cd-topo">
         <button type="button" className="cd-voltar" onClick={voltar} aria-label="Voltar um passo">
           ←
         </button>
-        <div className="cd-barra" aria-hidden="true">
-          <span style={{ width: Math.round(((passo + 1) / TOTAL_TELAS) * 100) + "%" }} />
+        <div
+          className="cd-segmentos"
+          role="progressbar"
+          aria-valuemin={1}
+          aria-valuemax={TOTAL_TELAS}
+          aria-valuenow={passo + 1}
+          aria-label={`Passo ${passo + 1} de ${TOTAL_TELAS}`}
+        >
+          {Array.from({ length: TOTAL_TELAS }, (_, i) => (
+            <span key={i} className={i <= passo ? "feito" : ""} />
+          ))}
         </div>
-        <p className="cd-passo">
-          {passo + 1} de {TOTAL_TELAS}
-        </p>
+        {podePassar ? (
+          <button type="button" className="cd-passar" onClick={() => avancar(true)}>
+            Passar
+          </button>
+        ) : (
+          <span className="cd-passar-espaco" aria-hidden="true" />
+        )}
       </div>
 
       {passo === 1 && (
@@ -373,19 +389,12 @@ export function Cadastro({
           }}
         />
       )}
-      {passo === 2 && (
-        <PassoCelular
-          valor={celular}
-          onChange={setCelular}
-          avancar={() => avancar(true)}
-          pular={() => avancar(true)}
-        />
-      )}
+      {passo === 2 && <PassoCelular valor={celular} onChange={setCelular} avancar={() => avancar(true)} />}
       {passo === 3 && (
         <PassoInteresses
           escolhidos={interesses}
           alternar={alternarInteresse}
-          pular={() => avancar(true)}
+          avancar={() => avancar(true)}
         />
       )}
       {passo === 4 && (
@@ -394,11 +403,11 @@ export function Cadastro({
           pergunta="Sua religião"
           porQue="Religião pesa na afinidade de muita gente. Você só aparece assim se quiser: a chave de exibição nasce desligada e ninguém filtra por isso."
           opcoes={OPCOES_RELIGIAO}
+          valor={religiao}
           escolher={(v) => {
             setReligiao(v);
             avancar();
           }}
-          pular={() => avancar(true)}
         />
       )}
       {passo === 5 && (
@@ -407,11 +416,11 @@ export function Cadastro({
           pergunta="Sua visão política"
           porQue="Política também define afinidade de amizade. Como na religião: opcional, chave desligada de fábrica, sem filtro público."
           opcoes={OPCOES_POLITICA}
+          valor={politica}
           escolher={(v) => {
             setPolitica(v);
             avancar();
           }}
-          pular={() => avancar(true)}
         />
       )}
       {passo === 6 && (
@@ -477,14 +486,27 @@ function PassoSenha({
           {erro}
         </p>
       )}
-      <div className="cd-acoes">
-        <span />
-        <Button disabled={!senha} onClick={avancar}>
-          Continuar
-          <Icon name="arrow" />
-        </Button>
+      <div className="cd-acoes cd-acoes-redondo">
+        <BotaoRedondo disabled={!senha} onClick={avancar} />
       </div>
     </section>
+  );
+}
+
+/** Botão redondo de avançar, assinatura do cadastro estilo happn. */
+function BotaoRedondo({
+  onClick,
+  disabled,
+  rotulo = "Continuar",
+}: {
+  onClick: () => void;
+  disabled?: boolean;
+  rotulo?: string;
+}) {
+  return (
+    <button type="button" className="cd-redondo" onClick={onClick} disabled={disabled} aria-label={rotulo}>
+      <Icon name="arrow" />
+    </button>
   );
 }
 
@@ -492,12 +514,10 @@ function PassoCelular({
   valor,
   onChange,
   avancar,
-  pular,
 }: {
   valor: string;
   onChange: (v: string) => void;
   avancar: () => void;
-  pular: () => void;
 }) {
   const digitos = valor.replace(/\D/g, "");
   const valido = digitos.length >= 10;
@@ -520,71 +540,91 @@ function PassoCelular({
           onChange={(e) => onChange(e.target.value)}
         />
       </div>
-      <div className="cd-acoes">
-        <Button variant="ghost" onClick={pular}>
-          Pular
-        </Button>
-        <Button disabled={!valido} onClick={avancar}>
-          Continuar
-          <Icon name="arrow" />
-        </Button>
+      <div className="cd-acoes cd-acoes-redondo">
+        <BotaoRedondo disabled={!valido} onClick={avancar} />
       </div>
     </section>
   );
 }
 
+const visiveisPorGrupo = 6;
+
 function PassoInteresses({
   escolhidos,
   alternar,
-  pular,
+  avancar,
 }: {
   escolhidos: string[];
   alternar: (nome: string) => void;
-  pular: () => void;
+  avancar: () => void;
 }) {
   const cheio = escolhidos.length >= META_INTERESSES;
+  const [abertos, setAbertos] = useState<Record<string, boolean>>({});
   return (
     <section className="cd-tela" aria-labelledby="cd-t3">
-      <h2 id="cd-t3">Escolha 5 coisas que te interessam.</h2>
-      <p className="cd-sub">É assim que a nommi encontra gente que combina com você.</p>
+      <h2 id="cd-t3">O que te deixa empolgada?</h2>
+      <p className="cd-sub">Adicione interesses e mostre sua personalidade. É assim que a nommi encontra gente que combina com você.</p>
       <p className="cd-contador" aria-live="polite">
-        {escolhidos.length} de {META_INTERESSES}
+        Minha seleção {escolhidos.length}/{META_INTERESSES}
       </p>
-      <div className="cd-grade-rolar">
-        {gruposDeFigurinhas().map((g) => (
-          <div className="cd-grupo" key={g}>
-            <h3>{g}</h3>
-            <div className="cd-grade">
-              {figurinhasDoGrupo(g).map((f) => {
-                const marcado = escolhidos.some((e) => mesmoInteresse(e, f.nome));
-                return (
-                  <button
-                    type="button"
-                    key={f.nome}
-                    className={"cd-chip" + (marcado ? " marcada" : "")}
-                    aria-pressed={marcado}
-                    disabled={cheio && !marcado}
-                    onClick={() => alternar(f.nome)}
-                  >
-                    <b aria-hidden="true">{figurinhaDe(f.nome)}</b>
-                    {f.nome}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+      <div className="cd-selecao">
+        {escolhidos.map((nome) => (
+          <button
+            type="button"
+            key={nome}
+            className="cd-chip marcada"
+            aria-pressed="true"
+            onClick={() => alternar(nome)}
+          >
+            <b aria-hidden="true">{figurinhaDe(nome)}</b>
+            {nome}
+          </button>
+        ))}
+        {Array.from({ length: META_INTERESSES - escolhidos.length }, (_, i) => (
+          <span key={i} className="cd-chip cd-vazia" aria-hidden="true" />
         ))}
       </div>
-      <div className="cd-acoes">
-        <Button variant="ghost" onClick={pular}>
-          Pular
-        </Button>
-        {cheio && (
-          <Button onClick={pular}>
-            Continuar
-            <Icon name="arrow" />
-          </Button>
-        )}
+      <div className="cd-grade-rolar">
+        {gruposDeFigurinhas().map((g) => {
+          const todas = figurinhasDoGrupo(g);
+          const aberto = !!abertos[g];
+          const visiveis = aberto ? todas : todas.slice(0, visiveisPorGrupo);
+          return (
+            <div className="cd-grupo" key={g}>
+              <h3>{g}</h3>
+              <div className="cd-grade">
+                {visiveis.map((f) => {
+                  const marcado = escolhidos.some((e) => mesmoInteresse(e, f.nome));
+                  return (
+                    <button
+                      type="button"
+                      key={f.nome}
+                      className={"cd-chip" + (marcado ? " marcada" : "")}
+                      aria-pressed={marcado}
+                      disabled={cheio && !marcado}
+                      onClick={() => alternar(f.nome)}
+                    >
+                      <b aria-hidden="true">{figurinhaDe(f.nome)}</b>
+                      {f.nome}
+                    </button>
+                  );
+                })}
+              </div>
+              {todas.length > visiveisPorGrupo && (
+                <button
+                  type="button"
+                  className="cd-vermais"
+                  onClick={() => setAbertos((a) => ({ ...a, [g]: !aberto }))}
+                >
+                  {aberto ? "Ver menos" : "Ver mais"}
+                </button>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      <div className="cd-acoes cd-acoes-redondo">
+        <BotaoRedondo disabled={escolhidos.length === 0} onClick={avancar} />
       </div>
     </section>
   );
@@ -595,15 +635,15 @@ function PassoSensivel({
   pergunta,
   porQue,
   opcoes,
+  valor,
   escolher,
-  pular,
 }: {
   titulo: string;
   pergunta: string;
   porQue: string;
   opcoes: { valor: string; rotulo: string }[];
+  valor: string;
   escolher: (valor: string) => void;
-  pular: () => void;
 }) {
   return (
     <section className="cd-tela" aria-labelledby={"cd-" + pergunta}>
@@ -611,21 +651,29 @@ function PassoSensivel({
       <p className="cd-pergunta">{pergunta}</p>
       <p className="cd-porque">{porQue}</p>
       <div className="cd-lista" role="listbox" aria-label={pergunta}>
-        {opcoes.map((o) => (
-          <button type="button" key={o.valor} className="cd-opcao" onClick={() => escolher(o.valor)}>
-            {o.rotulo}
-          </button>
-        ))}
+        {opcoes.map((o) => {
+          const ativa = valor === o.valor;
+          return (
+            <button
+              type="button"
+              key={o.valor}
+              className={"cd-opcao cd-cartao" + (ativa ? " ativa" : "")}
+              role="option"
+              aria-selected={ativa}
+              onClick={() => escolher(o.valor)}
+            >
+              <span>{o.rotulo}</span>
+              <span className="cd-marcador" aria-hidden="true">
+                {ativa ? "✓" : ""}
+              </span>
+            </button>
+          );
+        })}
       </div>
-      <button type="button" className="cd-opcao cd-neutra" onClick={() => escolher("")}>
-        Prefiro não dizer
+      <button type="button" className="cd-opcao cd-cartao cd-neutra" onClick={() => escolher("")}>
+        <span>Prefiro não dizer</span>
+        <span className="cd-marcador" aria-hidden="true" />
       </button>
-      <div className="cd-acoes">
-        <Button variant="ghost" onClick={pular}>
-          Pular
-        </Button>
-        <span />
-      </div>
     </section>
   );
 }
@@ -692,20 +740,8 @@ function PassoDicas({
           );
         })}
       </div>
-      <div className="cd-acoes">
-        {preenchidas === 0 ? (
-          <Button variant="ghost" onClick={avancar}>
-            Pular
-          </Button>
-        ) : (
-          <span />
-        )}
-        {preenchidas > 0 && (
-          <Button onClick={avancar}>
-            Continuar
-            <Icon name="arrow" />
-          </Button>
-        )}
+      <div className="cd-acoes cd-acoes-redondo">
+        {preenchidas > 0 && <BotaoRedondo onClick={avancar} />}
       </div>
 
       {sheet !== null && (
@@ -830,6 +866,9 @@ function PassoFinal({
           <Icon name="arrow" />
         </Button>
       </div>
+      {/* O último passo mantém o botão com texto: criar a conta é o momento de
+          confirmação, e o rótulo tira qualquer dúvida (o restante do fluxo usa
+          a seta redonda estilo happn). */}
     </section>
   );
 }
