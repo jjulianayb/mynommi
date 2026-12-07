@@ -77,6 +77,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--card);
+  color: #23201c;
   font-weight: 700;
   font-size: 15px;
 }
@@ -129,7 +130,7 @@
 .cd-grupo h3 {
   margin: 0 0 6px;
   font-size: 13px;
-  color: var(--muted-foreground);
+  color: rgba(255, 255, 255, 0.82);
 }
 .cd-grade {
   display: flex;
@@ -381,7 +382,7 @@
   background: transparent;
   font-size: 14px;
   font-weight: 600;
-  color: var(--foreground);
+  color: inherit;
   cursor: pointer;
   text-align: right;
 }
@@ -441,7 +442,7 @@
   min-height: 44px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--muted-foreground);
+  color: rgba(255, 255, 255, 0.82);
   cursor: pointer;
 }
 
