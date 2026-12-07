@@ -563,7 +563,7 @@ function PassoInteresses({
   return (
     <section className="cd-tela" aria-labelledby="cd-t3">
       <h2 id="cd-t3">O que te deixa empolgada?</h2>
-      <p className="cd-sub">Adicione interesses e mostre sua personalidade. É assim que a nommi encontra gente que combina com você.</p>
+      <p className="cd-sub">Adicione interesses e mostre sua personalidade. É assim que a nommi encontra pessoas que combinam com você.</p>
       <p className="cd-contador" aria-live="polite">
         Minha seleção {escolhidos.length}/{META_INTERESSES}
       </p>
