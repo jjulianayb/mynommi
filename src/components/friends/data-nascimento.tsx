@@ -6,12 +6,21 @@ const MESES = [
   "julho", "agosto", "setembro", "outubro", "novembro", "dezembro",
 ];
 
-export const IDADE_MINIMA = 18;
-const IDADE_MAXIMA = 100;
+/** Quantos anos para trás a lista mostra, contando a partir do ano corrente. */
+const ANOS_NA_LISTA = 100;
 
-/** Data mais recente aceita: hoje menos 18 anos. */
-export function ultimoDiaPermitido(hoje = new Date()): Date {
-  return new Date(hoje.getFullYear() - IDADE_MINIMA, hoje.getMonth(), hoje.getDate());
+/**
+ * Último ano da lista: o ano corrente, calculado da data de hoje. Vira 2027
+ * sozinho em 1º de janeiro, sem ninguém mexer. A trava de 18 anos fica na
+ * validação do cadastro (essentialDetails), que mostra o aviso.
+ */
+export function ultimoAnoDaLista(hoje = new Date()): number {
+  return hoje.getFullYear();
+}
+
+export function anosDaLista(hoje = new Date()): number[] {
+  const fim = ultimoAnoDaLista(hoje);
+  return Array.from({ length: ANOS_NA_LISTA + 1 }, (_, i) => fim - i);
 }
 
 function diasNoMes(ano: number, mes: number): number {
@@ -23,8 +32,8 @@ function pad(n: number): string {
 }
 
 /**
- * Data de nascimento em três listas (dia, mês, ano). Só anos passados e só
- * quem já tem 18 anos: o primeiro ano da lista é o de quem faz 18 este ano.
+ * Data de nascimento em três listas (dia, mês, ano). Só anos até o corrente,
+ * nada de futuro.
  * O valor volta no formato AAAA-MM-DD, igual ao input de data de antes.
  */
 export function DataNascimento({
@@ -36,7 +45,6 @@ export function DataNascimento({
   onChange: (v: string) => void;
   idPrefix?: string;
 }) {
-  const limite = useMemo(() => ultimoDiaPermitido(), []);
   const inicial: [number, number, number] = /^(\d{4})-(\d{2})-(\d{2})$/.test(value)
     ? [Number(value.slice(0, 4)), Number(value.slice(5, 7)), Number(value.slice(8, 10))]
     : [0, 0, 0];
@@ -44,20 +52,10 @@ export function DataNascimento({
   const [partes, setPartes] = useState<[number, number, number]>(inicial);
   const [ano, mes, dia] = partes;
 
-  const anos = useMemo(() => {
-    const lista: number[] = [];
-    for (let a = limite.getFullYear(); a >= limite.getFullYear() - (IDADE_MAXIMA - IDADE_MINIMA); a--) lista.push(a);
-    return lista;
-  }, [limite]);
+  const anos = useMemo(() => anosDaLista(), []);
 
   function atualizar(a: number, m: number, d: number) {
     if (a && m && d > diasNoMes(a, m)) d = diasNoMes(a, m);
-    // Quem faz 18 este ano e ainda não fez: trava na data limite.
-    if (a && m && d && new Date(a, m - 1, d) > limite) {
-      a = limite.getFullYear();
-      m = limite.getMonth() + 1;
-      d = limite.getDate();
-    }
     setPartes([a, m, d]);
     onChange(a && m && d ? `${a}-${pad(m)}-${pad(d)}` : "");
   }
