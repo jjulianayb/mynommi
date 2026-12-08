@@ -46,6 +46,15 @@ export function Account({
     setDentroDeApp(ehNavegadorDeApp(navigator.userAgent));
     setConvitePendente(conviteGuardado() !== null);
   }, []);
+  // A URL acompanha o modo exibido em /conta: modo=criar no cadastro, modo=entrar no login.
+  useEffect(() => {
+    if (window.location.pathname !== "/conta") return;
+    navigate({
+      to: "/conta",
+      search: { modo: mode, anfitriao: business },
+      replace: true,
+    });
+  }, [mode, business, navigate]);
   async function social(provider: "google" | "apple") {
     setError("");
     setBusy(true);
@@ -210,6 +219,14 @@ export function Account({
           </Button>
         ))}
       </div>
+      <div className="tipos-conta">
+        <p>
+          <b>Sou nommi</b> — membro que busca amizades.
+        </p>
+        <p>
+          <b>Sou anfitrião</b> — espaço como bar, café ou estúdio que recebe encontros de tribos.
+        </p>
+      </div>
       {dentroDeApp ? (
         <div className="aviso-janelinha">
           <Icon name="lock" />
@@ -304,7 +321,7 @@ export function Account({
           </p>
         )}
         <Button className="wide" disabled={busy}>
-          {busy ? "Só um instante…" : mode === "criar" ? "Criar conta" : "Entrar"}
+          {busy ? "Só um instante…” : mode === "criar" ? "Criar conta" : "Entrar"}
           <Icon name="arrow" />
         </Button>
       </form>
@@ -430,7 +447,7 @@ function CompleteAccount() {
           </p>
         )}
         <Button className="wide" disabled={busy}>
-          {busy ? "Salvando…" : "Ver meu perfil"}
+          {busy ? "Salvando…” : "Ver meu perfil"}
           <Icon name="teia" />
         </Button>
       </form>
