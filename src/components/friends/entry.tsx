@@ -52,12 +52,19 @@ export function Welcome() {
           <Brand />
         </div>
         <p className="welcome-rio-manifesto">
-          Novas pessoas.
-          <br />
-          Novas histórias.
-          <br />
-          Novas tribos.
+          Um app de amizade para mulheres com 18 anos ou mais.
         </p>
+        <ul className="welcome-rio-proposta">
+          <li>
+            <b>Tribos</b> — grupos de mulheres com os mesmos interesses.
+          </li>
+          <li>
+            <b>Matching por afinidade</b> — sugestões de quem combina com você.
+          </li>
+          <li>
+            <b>Rolês</b> — encontros presenciais para se conhecer de verdade.
+          </li>
+        </ul>
         <div className="welcome-rio-buttons">
           <Link className="welcome-rio-primary" to="/conta" search={{ modo: "criar" }}>
             Criar minha conta
@@ -66,7 +73,7 @@ export function Welcome() {
             Já tenho conta
           </Link>
           <div className="welcome-rio-links">
-            <Link to="/conta" search={{ anfitriao: true }}>
+            <Link to="/conta" search={{ modo: "criar", anfitriao: true }}>
               Sou anfitrião
             </Link>
             {demo && (
