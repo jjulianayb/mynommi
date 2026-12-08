@@ -11651,3 +11651,67 @@ a.community-member > .friend-icon:last-child {
 .pv-mais svg{width:22px;height:22px}
 .tom-escuro .pv-vitrine,.tom-escuro .pv-bloco,.tom-escuro .pv-chip,.tom-escuro .mynommi-sobre{color:var(--foreground)}
 @media (min-width:560px){.pv-duplo{grid-template-columns:1fr 1fr}.pv-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Melhorias de front-end (boas-vindas, conta e paginas legais) */
+
+/* Boas-vindas: sem animacao de entrada em etapas. Os botoes aparecem
+   imediatamente, sem esperar as linhas do conteudo surgirem uma a uma. */
+.welcome-fluida .welcome-rio-content > * {
+  animation: none;
+}
+
+/* Proposta das boas-vindas: tres linhas curtas sobre tribos, matching e roles. */
+.welcome-rio-proposta {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  color: #fff;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-align: left;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
+}
+.welcome-rio-proposta b {
+  color: var(--nommi-sol);
+}
+
+/* Tipos de conta na tela de login e cadastro. */
+.tipos-conta {
+  display: grid;
+  gap: 4px;
+  margin: 4px 0 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.tipos-conta p {
+  margin: 0;
+}
+.com-cenario .tipos-conta {
+  color: rgba(250, 249, 246, 0.85);
+}
+.com-cenario .tipos-conta b {
+  color: var(--nommi-off);
+}
+
+/* Paginas legais: texto escuro sobre fundo claro solido, sem foto por tras. */
+.legal-page {
+  background: #fffdf7;
+  color: #26221c;
+}
+.legal-page > p:not(.legal-disclaimer),
+.legal-page details p {
+  color: #3d3831;
+}
+.legal-page > p.legal-vigencia {
+  margin: 16px 0 0;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  color: #1f1a15;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+}
