@@ -321,7 +321,7 @@ export function Account({
           </p>
         )}
         <Button className="wide" disabled={busy}>
-          {busy ? "Só um instante…” : mode === "criar" ? "Criar conta" : "Entrar"}
+          {busy ? "Só um instante…" : mode === "criar" ? "Criar conta" : "Entrar"}
           <Icon name="arrow" />
         </Button>
       </form>
@@ -447,7 +447,7 @@ function CompleteAccount() {
           </p>
         )}
         <Button className="wide" disabled={busy}>
-          {busy ? "Salvando…” : "Ver meu perfil"}
+          {busy ? "Salvando…" : "Ver meu perfil"}
           <Icon name="teia" />
         </Button>
       </form>
