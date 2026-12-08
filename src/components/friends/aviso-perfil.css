@@ -1,0 +1,43 @@
+/* Aviso "perfil oculto em breve" (regra da Ju, 07/12). */
+.aviso-perfil {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: var(--paper);
+  border: 2px solid var(--sunshine);
+  border-radius: 20px;
+  padding: 16px;
+  margin: 14px 0;
+  box-shadow: 0 8px 20px rgba(23, 92, 62, 0.08);
+}
+.aviso-perfil-icone {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--sunshine);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.aviso-perfil-icone .friend-icon {
+  width: 22px;
+  height: 22px;
+  stroke: var(--foreground);
+  fill: none;
+}
+.aviso-perfil-texto {
+  flex: 1;
+}
+.aviso-perfil-texto h2 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+}
+.aviso-perfil-texto p {
+  margin: 0 0 12px;
+}
+.aviso-perfil-nota {
+  margin: 10px 0 0 !important;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}

@@ -18,6 +18,7 @@ import { InstallBanner } from "./install-banner";
 import { StoriesStrip } from "./stories-strip";
 import { VitrineTop, MatchCards } from "./home-vitrine";
 import { QuemQuer } from "./quem-quer";
+import { AvisoPerfil, AvisoPerfilOculto } from "./aviso-perfil";
 import { personPhoto } from "@/lib/friends-photos";
 import { DirectConversations } from "./direct-chat";
 import { CapaTribo, paraSugerida } from "./descobrir-tribos";
@@ -376,6 +377,10 @@ export function Home() {
   return (
     <>
       <VitrineTop nickname={state.nickname} city={city} avatar={state.photo} />
+      {realHome && <AvisoPerfilOculto me={cloudUser!.id} />}
+      {!realHome && (
+        <AvisoPerfil falta={{ foto: true, descricao: true, interesses: false }} dias={12} />
+      )}
       {realHome && <StoriesStrip me={cloudUser!.id} nickname={state.nickname || "nommi"} />}
       {realHome && <ConvitePippo me={cloudUser!.id} nickname={state.nickname || "nommi"} />}
       {realHome && (filter === "Todas" || filter === "Amizade") && <PessoasParaVoce me={cloudUser!.id} />}
