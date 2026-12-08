@@ -632,7 +632,7 @@ export function Legal({ kind }: { kind: "terms" | "privacy" | "help" }) {
             ? "Política de Privacidade"
             : "Como podemos ajudar?"}
       </h1>
-      <p className="legal-disclaimer">
+      <p className={kind === "help" ? "legal-disclaimer" : "legal-disclaimer legal-vigencia"}>
         {kind === "help"
           ? "Cuidar das amizades também é cuidar de você."
           : `Em vigor desde ${VERSAO_DOS_TEXTOS.split("-").reverse().join("/")}.`}
