@@ -1,5 +1,5 @@
 import { DataNascimento, nascimentoCompleto } from "./data-nascimento";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -51,7 +51,38 @@ export type RascunhoCadastro = {
 /** Entrada + 7 passos. A barra só aparece depois da entrada. */
 const TOTAL_TELAS = 8;
 
-const META_INTERESSES = 5;
+/** Interesses: sugerimos 5 e dá para marcar até 10 (pedido da Ju, 09/12). */
+const MIN_INTERESSES = 5;
+const MAX_INTERESSES = 10;
+
+/**
+ * Rascunho dos passos na sessão (Ju, 09/12: as frases de "O que te faz ser
+ * você" se perdiam ao voltar de etapa). A senha NUNCA entra aqui: fica só
+ * na memória da tela. Some quando a aba fecha ou quando a conta é criada.
+ */
+const RASCUNHO_PASSOS_KEY = "nommi-cadastro-passos";
+
+type RascunhoPassos = {
+  email: string;
+  celular: string;
+  interesses: string[];
+  religiao: string;
+  politica: string;
+  dicas: (Dica | null)[];
+  apelido: string;
+  nascimento: string;
+};
+
+function lerRascunhoPassos(): RascunhoPassos | null {
+  try {
+    const bruto = sessionStorage.getItem(RASCUNHO_PASSOS_KEY);
+    if (!bruto) return null;
+    const r = JSON.parse(bruto) as RascunhoPassos;
+    return r && typeof r === "object" ? r : null;
+  } catch {
+    return null;
+  }
+}
 
 const OPCOES_RELIGIAO: { valor: string; rotulo: string }[] = [
   { valor: "catolica", rotulo: "Católica" },
@@ -134,20 +165,42 @@ export function Cadastro({
   convitePendente: boolean;
   busySocial: boolean;
 }) {
+  const [rascunhoAnterior] = useState(() => lerRascunhoPassos());
   const [passo, setPasso] = useState(0);
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(rascunhoAnterior?.email ?? "");
   const [senha, setSenha] = useState("");
   const [termos, setTermos] = useState(false);
-  const [celular, setCelular] = useState("");
-  const [interesses, setInteresses] = useState<string[]>([]);
-  const [religiao, setReligiao] = useState("");
-  const [politica, setPolitica] = useState("");
-  const [dicas, setDicas] = useState<(Dica | null)[]>([null, null, null]);
-  const [apelido, setApelido] = useState("");
-  const [nascimento, setNascimento] = useState("");
+  const [celular, setCelular] = useState(rascunhoAnterior?.celular ?? "");
+  const [interesses, setInteresses] = useState<string[]>(rascunhoAnterior?.interesses ?? []);
+  const [religiao, setReligiao] = useState(rascunhoAnterior?.religiao ?? "");
+  const [politica, setPolitica] = useState(rascunhoAnterior?.politica ?? "");
+  const [dicas, setDicas] = useState<(Dica | null)[]>(
+    rascunhoAnterior?.dicas?.length === 3 ? rascunhoAnterior.dicas : [null, null, null],
+  );
+  const [apelido, setApelido] = useState(rascunhoAnterior?.apelido ?? "");
+  const [nascimento, setNascimento] = useState(rascunhoAnterior?.nascimento ?? "");
   const [erro, setErro] = useState("");
   const [busy, setBusy] = useState(false);
   const avancoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Guarda o rascunho dos passos a cada mudança (sem a senha, de propósito).
+  useEffect(() => {
+    try {
+      const r: RascunhoPassos = {
+        email,
+        celular,
+        interesses,
+        religiao,
+        politica,
+        dicas,
+        apelido,
+        nascimento,
+      };
+      sessionStorage.setItem(RASCUNHO_PASSOS_KEY, JSON.stringify(r));
+    } catch {
+      // Sem sessionStorage o rascunho se perde, mas o cadastro segue.
+    }
+  }, [email, celular, interesses, religiao, politica, dicas, apelido, nascimento]);
 
   function avancar(agora = false) {
     setErro("");
@@ -173,7 +226,7 @@ export function Cadastro({
     // como no happn (referência da Ju, 06/12).
     setInteresses((v) => {
       if (v.some((e) => mesmoInteresse(e, nome))) return v.filter((e) => !mesmoInteresse(e, nome));
-      if (v.length >= META_INTERESSES) return v;
+      if (v.length >= MAX_INTERESSES) return v;
       return [...v, nome];
     });
   }
@@ -181,9 +234,17 @@ export function Cadastro({
   async function criarConta() {
     setErro("");
     const em = emailSchema.safeParse(email);
+    if (!em.success) {
+      setErro(em.error.issues[0]?.message ?? "Confira o e-mail.");
+      setPasso(0);
+      return;
+    }
+    // Senha recusada volta para a tela da senha, onde a pessoa corrige
+    // (Ju, 09/12: o erro aparecia só na tela final, longe do campo).
     const pw = passwordSchema.safeParse(senha);
-    if (!em.success || !pw.success) {
-      setErro(em.error?.issues[0]?.message ?? pw.error?.issues[0]?.message ?? "Confira seu acesso.");
+    if (!pw.success) {
+      setErro(pw.error.issues[0]?.message ?? "Confira a senha.");
+      setPasso(1);
       return;
     }
     const details = essentialDetails({ nickname: apelido, birthday: nascimento });
@@ -207,6 +268,19 @@ export function Cadastro({
       });
       if (err) {
         setErro(signupErrorMessage(err));
+        // Erro de senha (ex.: "muito comum") só chega aqui, na criação: leva
+        // a pessoa de volta ao passo da senha com o erro à vista. O mesmo
+        // para e-mail já cadastrado, que volta para a entrada.
+        const m = (err.message || "").toLowerCase();
+        if (
+          err.code === "weak_password" ||
+          m.includes("weak") ||
+          m.includes("pwned") ||
+          m.includes("password")
+        )
+          setPasso(1);
+        else if (m.includes("registered") || err.code === "user_already_exists" || m.includes("email"))
+          setPasso(0);
         return;
       }
       const rascunho: RascunhoCadastro = {
@@ -220,6 +294,11 @@ export function Cadastro({
         localStorage.setItem(RASCUNHO_CADASTRO_KEY, JSON.stringify(rascunho));
       } catch {
         // Sem localStorage o rascunho se perde, mas a conta está criada.
+      }
+      try {
+        sessionStorage.removeItem(RASCUNHO_PASSOS_KEY);
+      } catch {
+        // Limpeza best-effort.
       }
       setSenha("");
       aoCriar(em.data);
@@ -458,17 +537,29 @@ function PassoSenha({
   avancar: () => void;
 }) {
   const checks = useMemo(() => passwordChecks(senha), [senha]);
+  const [mostrar, setMostrar] = useState(false);
   return (
     <section className="cd-tela" aria-labelledby="cd-t1">
       <h2 id="cd-t1">Crie uma senha.</h2>
       <p className="cd-sub">Prefira uma senha que você não usa em outro lugar.</p>
-      <input
-        className="input"
-        type="password"
-        autoComplete="new-password"
-        value={senha}
-        onChange={(e) => onSenha(e.target.value)}
-      />
+      <div className="cd-senha-campo">
+        <input
+          className="input"
+          type={mostrar ? "text" : "password"}
+          autoComplete="new-password"
+          value={senha}
+          onChange={(e) => onSenha(e.target.value)}
+        />
+        <button
+          type="button"
+          className="cd-olho"
+          onClick={() => setMostrar((v) => !v)}
+          aria-label={mostrar ? "Ocultar a senha" : "Mostrar a senha"}
+          aria-pressed={mostrar}
+        >
+          <Icon name={mostrar ? "eye-off" : "eye"} />
+        </button>
+      </div>
       <ul className="cd-senha-dicas">
         {checks.map((c) => (
           <li key={c.label} className={c.ok ? "ok" : ""}>
@@ -559,14 +650,14 @@ function PassoInteresses({
   alternar: (nome: string) => void;
   avancar: () => void;
 }) {
-  const cheio = escolhidos.length >= META_INTERESSES;
+  const cheio = escolhidos.length >= MAX_INTERESSES;
   const [abertos, setAbertos] = useState<Record<string, boolean>>({});
   return (
     <section className="cd-tela" aria-labelledby="cd-t3">
       <h2 id="cd-t3">O que te deixa empolgada?</h2>
-      <p className="cd-sub">Adicione interesses e mostre sua personalidade. É assim que a nommi encontra pessoas que combinam com você.</p>
+      <p className="cd-sub">Adicione interesses e mostre sua personalidade. É assim que a nommi encontra pessoas que combinam com você. Escolha de 5 a 10.</p>
       <p className="cd-contador" aria-live="polite">
-        Minha seleção {escolhidos.length}/{META_INTERESSES}
+        Minha seleção {escolhidos.length}/{MAX_INTERESSES}
       </p>
       <div className="cd-selecao">
         {escolhidos.map((nome) => (
@@ -581,7 +672,7 @@ function PassoInteresses({
             {nome}
           </button>
         ))}
-        {Array.from({ length: META_INTERESSES - escolhidos.length }, (_, i) => (
+        {Array.from({ length: Math.max(0, MIN_INTERESSES - escolhidos.length) }, (_, i) => (
           <span key={i} className="cd-chip cd-vazia" aria-hidden="true" />
         ))}
       </div>
@@ -742,7 +833,10 @@ function PassoDicas({
         })}
       </div>
       <div className="cd-acoes cd-acoes-redondo">
-        {preenchidas > 0 && <BotaoRedondo onClick={avancar} />}
+        {/* A seta fica sempre à vista: escondê-la quando não tem dica fez a
+            Ju achar que o avanço sumia (09/12). Vazia, ela fica apagada e o
+            Passar do topo cobre quem quer pular. */}
+        <BotaoRedondo disabled={preenchidas === 0} onClick={avancar} />
       </div>
 
       {sheet !== null && (
