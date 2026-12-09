@@ -480,3 +480,48 @@
 .cd-cartao.cd-neutra {
   color: var(--muted-foreground);
 }
+
+/* === Correções do teste real da Ju no iPhone (09/12) === */
+
+/* Input abaixo de 16px faz o Safari do iPhone dar zoom sozinho ao tocar, e o
+   zoom ficava preso nas telas seguintes (a tela de interesses parecia
+   deslocada). 16px no cadastro inteiro, inclusive nas listas de data. */
+.cd .input,
+.cd select {
+  font-size: 16px;
+}
+
+/* Nada de rolagem lateral no cadastro: qualquer excesso corta na borda. */
+.cd {
+  overflow-x: clip;
+}
+
+/* Olhinho de mostrar/ocultar a senha, dentro do campo. */
+.cd-senha-campo {
+  position: relative;
+}
+.cd-senha-campo .input {
+  padding-right: 52px;
+}
+.cd-olho {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0.75;
+}
+.cd-olho:active {
+  opacity: 1;
+}
+.cd-olho svg {
+  width: 22px;
+  height: 22px;
+}
