@@ -46,6 +46,15 @@ export function Account({
     setDentroDeApp(ehNavegadorDeApp(navigator.userAgent));
     setConvitePendente(conviteGuardado() !== null);
   }, []);
+  // A URL acompanha o modo exibido em /conta: modo=criar no cadastro, modo=entrar no login.
+  useEffect(() => {
+    if (window.location.pathname !== "/conta") return;
+    navigate({
+      to: "/conta",
+      search: { modo: mode, anfitriao: business },
+      replace: true,
+    });
+  }, [mode, business, navigate]);
   async function social(provider: "google" | "apple") {
     setError("");
     setBusy(true);
@@ -209,6 +218,14 @@ export function Account({
             {b ? "Sou anfitrião" : "Sou nommi"}
           </Button>
         ))}
+      </div>
+      <div className="tipos-conta">
+        <p>
+          <b>Sou nommi</b> — membro que busca amizades.
+        </p>
+        <p>
+          <b>Sou anfitrião</b> — espaço como bar, café ou estúdio que recebe encontros de tribos.
+        </p>
       </div>
       {dentroDeApp ? (
         <div className="aviso-janelinha">
