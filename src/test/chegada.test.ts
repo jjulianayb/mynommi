@@ -15,7 +15,7 @@ describe("chegada de quem acabou de entrar", () => {
     expect(faltamPara(3, null)).toBeNull();
   });
   it("a frase da tribo diz quem está lá, não o que falta", () => {
-    expect(faseDaTribo(0, 12)).toBe("Ninguém aqui ainda. Seja a primeira");
+    expect(faseDaTribo(0, 12)).toBe("Ninguém aqui ainda. Seja a primeira pessoa");
     expect(faseDaTribo(1, null)).toBe("1 pessoa aqui");
     expect(faseDaTribo(5, null)).toBe("5 pessoas aqui");
   });
@@ -46,7 +46,7 @@ describe("chegada de quem acabou de entrar", () => {
         mensagensSemana: 0,
         entraramSemana: 0,
       }),
-    ).toBe("1 rolê aberto esperando gente");
+    ).toBe("1 rolê aberto esperando pessoas");
     expect(
       fraseDoPulso({
         pessoas: 2,
