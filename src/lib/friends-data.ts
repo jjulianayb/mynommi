@@ -36,7 +36,7 @@ export const people: Person[] = [
     age: 36,
     city: "Belo Horizonte",
     interests: ["vinho", "séries"],
-    why: "Vinho, boas histórias e vontade de conhecer gente por perto.",
+    why: "Vinho, boas histórias e vontade de conhecer pessoas por perto.",
     filters: ["Por perto", "Tribos"],
     mutual: true,
   },
@@ -56,7 +56,7 @@ export const people: Person[] = [
   {
     id: 6,
     area: "Eldorado",
-    about: "Levo o bolo. A playlist a gente decide junto.",
+    about: "Levo o bolo. Decidimos a playlist em conjunto.",
     availability: "Livre no fim de semana",
     name: "Tati",
     age: 40,
@@ -390,7 +390,7 @@ export type DemoState = {
   profileMode?: ProfileMode;
   joinedTeias?: number[];
   about?: string;
-  todayMood?: { date: string; choice: "Conversar agora" | "Sair hoje" | "Só ver gente por aí" };
+  todayMood?: { date: string; choice: "Conversar agora" | "Sair hoje" | "Só ver pessoas por aí" };
   dailyAnswers?: { date: string; text: string }[];
   visibility?: { fotos: Audience; roles: Audience; teia: Audience };
   mode?: "Presencial" | "Virtual" | "Híbrida";
