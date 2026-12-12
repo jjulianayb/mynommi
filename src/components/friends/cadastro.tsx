@@ -116,7 +116,7 @@ const OPCOES_POLITICA: { valor: string; rotulo: string }[] = [
 const DICAS_DIVERSAO = [
   "Meu talento inútil é...",
   "A série que eu já vi mil vezes é...",
-  "Eu rio sozinha lembrando de...",
+  "Eu rio lembrando de...",
   "Meu rolê dos sonhos de graça é...",
   "A música que me faz cantar no trânsito é...",
   "Eu ganho de todo mundo em...",
@@ -481,7 +481,7 @@ export function Cadastro({
         <PassoSensivel
           titulo="O que é importante para você?"
           pergunta="Sua religião"
-          porQue="Religião pesa na afinidade de muita gente. Você só aparece assim se quiser: a chave de exibição nasce desligada e ninguém filtra por isso."
+          porQue="Religião pesa na afinidade de muita pessoas. Você só aparece assim se quiser: a chave de exibição nasce desligada e ninguém filtra por isso."
           opcoes={OPCOES_RELIGIAO}
           valor={religiao}
           escolher={(v) => {
@@ -617,7 +617,7 @@ function PassoCelular({
     <section className="cd-tela" aria-labelledby="cd-t2">
       <h2 id="cd-t2">Qual é o seu celular?</h2>
       <p className="cd-sub">
-        A gente nunca divulga o seu número. Ele não aparece no seu perfil e serve só para a sua
+        A pessoas nunca divulga o seu número. Ele não aparece no seu perfil e serve só para a sua
         conta.
       </p>
       <div className="cd-celular">
@@ -655,7 +655,7 @@ function PassoInteresses({
   return (
     <section className="cd-tela" aria-labelledby="cd-t3">
       <h2 id="cd-t3">O que te deixa empolgada?</h2>
-      <p className="cd-sub">Adicione interesses e mostre sua personalidade. É assim que a nommi encontra pessoas que combinam com você. Escolha de 5 a 10.</p>
+      <p className="cd-sub">Adicione interesses e mostre sua personalidade. É assim que a nommi encontra pessoas que combinamm com você. Escolha de 5 a 10.</p>
       <p className="cd-contador" aria-live="polite">
         Minha seleção {escolhidos.length}/{MAX_INTERESSES}
       </p>
@@ -926,7 +926,7 @@ function PassoFinal({
 }) {
   return (
     <section className="cd-tela" aria-labelledby="cd-t7">
-      <h2 id="cd-t7">Como a gente te chama?</h2>
+      <h2 id="cd-t7">Como a pessoas te chama?</h2>
       <p className="cd-sub">Seu nommi é o apelido que aparece para as pessoas.</p>
       <label className="cd-campo">
         Seu nommi (apelido)
