@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import type Stripe from "stripe";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { creditsForPrice } from "@/lib/credits";
+import { creditsForPrice } from "@/lib/credits"; import { validarReturnUrl } from "@/lib/checkout-return";
 import { type StripeEnv, createStripeClient, getStripeErrorMessage } from "@/lib/stripe.server";
 
 async function resolveOrCreateCustomer(
@@ -42,8 +42,8 @@ export const createCreditCheckout = createServerFn({ method: "POST" })
     if (!creditsForPrice(data.priceId)) throw new Error("Pacote inválido");
     if (data.environment !== "sandbox" && data.environment !== "live")
       throw new Error("Ambiente inválido");
-    if (typeof data.returnUrl !== "string" || !/^https?:\/\//.test(data.returnUrl))
-      throw new Error("URL inválida");
+    data.returnUrl = validarReturnUrl(data.returnUrl, data.environment); 
+
     return data;
   })
   .handler(async ({ data, context }): Promise<{ clientSecret: string } | { error: string }> => {

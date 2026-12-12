@@ -1,7 +1,7 @@
-// TODO: exigir usuário autenticado quando houver login real
+// IA paga pela nommi: só para quem está logada (requireSupabaseAuth).
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { getRequestHeader } from "@tanstack/react-start/server";
+import { getRequestHeader } from "@tanstack/react-start/server"; import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 const LIMIT_MSG = "Muitos pedidos agora. Tente de novo em instantes.";
 const hits = new Map<string, number[]>();
@@ -17,7 +17,7 @@ function allow(ip: string, now = Date.now()): boolean {
   }
   list.push(now);
   hits.set(ip, list);
-  day.count++;
+  if (!ip.startsWith("u:")) day.count++;
   if (hits.size > 5000)
     for (const [k, v] of hits) if (!v.some((t) => now - t < 3_600_000)) hits.delete(k);
   return true;
@@ -42,15 +42,15 @@ const schema = {
 };
 
 /** Public demo endpoint: only receives a first name + interests, never stores anything. */
-export const suggestOpeners = createServerFn({ method: "POST" })
+export const suggestOpeners = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => Input.parse(d))
-  .handler(async ({ data }): Promise<{ openers: string[]; error?: string }> => {
+  .handler(async ({ data, context }): Promise<{ openers: string[]; error?: string }> => {
     const ip = (
       getRequestHeader("cf-connecting-ip") ||
       getRequestHeader("x-forwarded-for")?.split(",")[0] ||
       "desconhecido"
     ).trim();
-    if (!allow(ip)) return { openers: [], error: LIMIT_MSG };
+    if (!allow(`u:${context.userId}`) || !allow(ip)) return { openers: [], error: LIMIT_MSG };
     const name = clean(data.name);
     const shared = data.shared.map(clean).filter(Boolean);
     const note = data.note ? clean(data.note).slice(0, 200) : "";

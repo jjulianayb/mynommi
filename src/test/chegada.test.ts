@@ -60,7 +60,7 @@ describe("chegada de quem acabou de entrar", () => {
   });
   it("gera código de convite legível, sem acento", () => {
     const c = novoCodigo("Juliana");
-    expect(c).toMatch(/^JULIAN-[A-Z0-9]{4}$/);
+    expect(c).toMatch(/^JULIAN-[A-Z2-9]{8}$/);
     expect(novoCodigo("Açaí")).toMatch(/^ACAI-/);
     expect(novoCodigo("")).toMatch(/^NOMMI-/);
   });
