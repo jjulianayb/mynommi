@@ -53,10 +53,10 @@ export function ConvidarEmLote({ me, nickname }: { me: string; nickname: string 
           <p className="titulo-recado">{convidaMais(titulo.vingaram)}</p>
         </div>
       )}
-      <h2 className="settings-subtitle">Chamar suas amigas</h2>
+      <h2 className="settings-subtitle">Chamar suas amizades</h2>
       <p className="small-note">
         Um toque abre o WhatsApp com o convite escrito. Você escolhe para quem mandar, aí volta e
-        manda para a próxima. A nommi não vê sua agenda de contatos.
+        manda para a próxima pessoa. A nommi não vê sua agenda de contatos.
       </p>
 
       {tribos.length > 0 && (
