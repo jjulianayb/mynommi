@@ -416,7 +416,7 @@ function EditarPagina({ me, pagina, onClose }: { me: string; pagina: PaginaPesso
           className="input"
           maxLength={MAX_LOOKING}
           value={procuro}
-          placeholder="Ex.: gente para caminhar de manhã"
+          placeholder="Ex.: pessoas para caminhar de manhã"
           onChange={(e) => setProcuro(e.target.value)}
         />
       </label>
