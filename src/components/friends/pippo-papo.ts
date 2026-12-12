@@ -79,7 +79,7 @@ const PAPO: Papo[] = [
     palavras: ["timida", "timido", "vergonha", "sem graca", "nao conheco ninguem", "sozinha", "sozinho"],
     versoes: [
       [
-        "Todo mundo começa assim, e na nommi ninguém chega sozinho no escuro.",
+        "Todo mundo começa assim, e na nommi ninguém chega sem companhia no escuro.",
         "Entrar numa tribo do seu gosto é o jeito mais leve de começar.",
       ],
       [
@@ -132,7 +132,7 @@ const PAPO: Papo[] = [
       ],
       [
         "Fim de semana combina com rolê.",
-        "Se nenhum te chamar, você mesma pode marcar um na sua tribo.",
+        "Se nenhum te chamar, você pode marcar um na sua tribo.",
       ],
     ],
     sugere: ["role", "tribo"],
