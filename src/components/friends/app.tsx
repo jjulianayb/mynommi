@@ -104,7 +104,7 @@ export function FriendsShell({ children }: { children: ReactNode }) {
   return (
     <div className="friends-app">
       <header className="app-header">
-        <Link to="/" className="wordmark" aria-label="nommi — Gente que combina com você">
+        <Link to="/" className="wordmark" aria-label="nommi — Pessoas que combinam com você">
           <BrandMark />
         </Link>
         <span className="brand-note">conversar, combinar e continuar.</span>
@@ -676,7 +676,7 @@ export function Discover() {
         <Title title="Encontre sua tribo" />
         {primeiraVez && (
           <p className="intro">
-            Gente que combina com você, pelo que vocês têm em comum. Quando o sim é dos dois lados, a conversa abre.
+            Pessoas que combinam com você, pelo que vocês têm em comum. Quando o sim é dos dois lados, a conversa abre.
           </p>
         )}
         {primeiraVez && campoBusca}
@@ -735,7 +735,7 @@ function DemoDiscover() {
       {state.profileMode === "privado" && <ProfileModeBadge mode="privado" />}
       {waiting && p && (
         <section className="card">
-          <h2>Enquanto isso, que tal conversar com mais gente?</h2>
+          <h2>Enquanto isso, que tal conversar com mais pessoas?</h2>
           <div className="episode-actions">{nextSteps}</div>
         </section>
       )}
@@ -809,7 +809,7 @@ function DemoDiscover() {
           <p className="small-note">Só a cidade é compartilhada. Afinidades são opcionais.</p>
         </div>
       ) : (
-        <EmptyState title="Você viu todo mundo por hoje." text="Amanhã tem gente nova.">
+        <EmptyState title="Você viu todo mundo por hoje." text="Amanhã tem pessoas novas.">
           {nextSteps}
         </EmptyState>
       )}
@@ -1554,7 +1554,7 @@ export function GroupDetail({ id, boasvindas }: { id: number; boasvindas?: boole
     if (cloud && id >= 100000) void marcarTriboVista(id);
   }, [cloud, id]);
   // O Pippo puxa assunto quando alguém abre a tribo dele. O banco decide se é
-  // hora (20 h de intervalo) e qual é o assunto; a tela só avisa que tem gente.
+  // hora (20 h de intervalo) e qual é o assunto; a tela só avisa que tem pessoas.
   usePippoPuxaAssunto(id, cloud && shared.ready, cloud && shared.joined, shared.recarregar);
   // list_teias não devolve `created_by`, devolve `i_am_creator`. Comparar só o
   // created_by dava sempre falso: a criadora não via "Trocar capa", "Sua tribo"
@@ -1816,7 +1816,7 @@ export function GroupDetail({ id, boasvindas }: { id: number; boasvindas?: boole
                 </div>
               </div>
               <p>
-                E o seu cadastro vale por todo o Nommi: outras tribos, joguinhos comigo e gente nova todo dia. Eu fico
+                E o seu cadastro vale por toda a nommi: outras tribos, joguinhos comigo e pessoas novas todo dia. Eu fico
                 no Início. Qualquer dúvida, me chama.
               </p>
               <div className="boasvindas-acoes">
@@ -1849,7 +1849,7 @@ export function GroupDetail({ id, boasvindas }: { id: number; boasvindas?: boole
           cloud && cloudUser && realTeia.row?.kind === "teia" ? (
             <ConvidarTribo
               me={cloudUser.id}
-              nickname={state.nickname || "Uma amiga"}
+              nickname={state.nickname || "Alguém da nommi"}
               triboId={id}
               nome={realTeia.row?.name ?? ""}
               cidade={realTeia.row?.city ?? ""}
