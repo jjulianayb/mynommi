@@ -52,7 +52,7 @@ export function Welcome() {
           <Brand />
         </div>
         <p className="welcome-rio-manifesto">
-          Um app de amizade para pessoas com 18 anos ou mais — encontre sua tribo, conheça gente com os mesmos interesses e combine rolês.
+          Um app de amizade para pessoas com 18 anos ou mais — encontre sua tribo, conheça pessoas com os mesmos interesses e combine rolês.
         </p>
         <ul className="welcome-rio-proposta">
           <li>
