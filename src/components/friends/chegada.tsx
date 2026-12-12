@@ -16,8 +16,8 @@ import {
 const PASSOS = [
   {
     icon: "teia",
-    titulo: "Tribo é gente com algo em comum",
-    texto: "Café, trilha, jogos, maternidade. Você entra pelo interesse, não por estar sozinha.",
+    titulo: "Tribo são pessoas com algo em comum",
+    texto: "Café, trilha, jogos, maternidade. Você entra pelo interesse, não por se sentir só.",
   },
   {
     icon: "heart",
@@ -33,7 +33,7 @@ const PASSOS = [
   {
     icon: "lock",
     titulo: "O que se conta ali, fica ali",
-    texto: "Cada tribo tem o “Só entre nós”: o que se escreve some sozinho e não sai do grupo.",
+    texto: "Cada tribo tem o “Só entre nós”: o que se escreve some por si e não sai do grupo.",
   },
 ];
 
@@ -152,7 +152,7 @@ export function Chegada({ me, onPronto }: { me: string; onPronto?: () => void })
       <div className="chegada-convite">
         <h2>Traga quem você já queria ver mais</h2>
         <p className="small-note">
-          A tribo enche mais rápido com gente que você conhece. Quem entra pelo seu convite já chega
+          A tribo enche mais rápido com pessoas que você conhece. Quem entra pelo seu convite já chega
           com alguém dentro.
         </p>
         {link && (
