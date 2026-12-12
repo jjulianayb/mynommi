@@ -31,8 +31,8 @@ RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS
     WHEN _user = auth.uid()
       OR (auth.uid() IS NULL AND coalesce(auth.role(), '') <> 'anon')
       OR (auth.uid() IS NOT NULL AND public.has_role(auth.uid(), 'admin'))
-    THEN EXISTS (SELECT 1 FROM public.teia_members WHERE teia_id = _teia AND user_id = _user)
-      OR EXISTS (SELECT 1 FROM public.teias WHERE id = _teia AND owner_id = _user)
+    THEN EXISTS (SELECT 1 FROM public.teia_members WHERE teia_key = _teia AND user_id = _user)
+      OR EXISTS (SELECT 1 FROM public.teias WHERE id::text = _teia AND created_by = _user)
     ELSE false
   END
 $$;
@@ -47,7 +47,7 @@ RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS
       OR (auth.uid() IS NOT NULL AND public.has_role(auth.uid(), 'admin'))
     THEN EXISTS (
       SELECT 1 FROM public.teias t
-      WHERE t.id = _tribo AND (t.owner_id = _quem OR public.is_teia_member(t.id, _quem))
+      WHERE t.id = _tribo AND t.kind = 'tribo' AND t.created_by = _quem
     )
     ELSE false
   END
@@ -92,9 +92,10 @@ RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS
       OR (auth.uid() IS NULL AND coalesce(auth.role(), '') <> 'anon')
       OR (auth.uid() IS NOT NULL AND public.has_role(auth.uid(), 'admin'))
     THEN public.has_role(_user, 'admin')
-      OR EXISTS (SELECT 1 FROM public.teias t WHERE t.id = _teia AND t.owner_id = _user)
+      OR EXISTS (SELECT 1 FROM public.teias t WHERE t.id = _teia AND t.created_by = _user)
       OR (public.is_teia_member(_teia::text, _user)
-          AND NOT EXISTS (SELECT 1 FROM public.tribo_silenciados s WHERE s.teia_id = _teia AND s.user_id = _user))
+          AND NOT EXISTS (SELECT 1 FROM public.teia_members m WHERE m.teia_key = _teia::text AND m.user_id = _user AND m.muted_until > now())
+          AND NOT EXISTS (SELECT 1 FROM public.teias t WHERE t.id = _teia AND t.kind = 'tribo' AND coalesce((t.settings ->> 'so_dona_fala')::boolean, false)))
     ELSE false
   END
 $$;
@@ -107,7 +108,7 @@ RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS
     WHEN _user = auth.uid()
       OR (auth.uid() IS NULL AND coalesce(auth.role(), '') <> 'anon')
       OR (auth.uid() IS NOT NULL AND public.has_role(auth.uid(), 'admin'))
-    THEN EXISTS (SELECT 1 FROM public.teia_attendances WHERE teia_id = _teia AND user_id = _user)
+    THEN EXISTS (SELECT 1 FROM public.attendances a WHERE a.teia_id = _teia AND a.user_id = _user)
     ELSE false
   END
 $$;
@@ -124,8 +125,8 @@ RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS
       SELECT 1 FROM public.teias t
       WHERE t.id = _teia
         AND t.starts_at IS NOT NULL
-        AND now() BETWEEN t.starts_at - interval '30 minutes' AND t.starts_at + interval '12 hours'
-        AND (t.owner_id = _user OR public.is_teia_member(t.id, _user))
+        AND t.kind = 'role' AND t.starts_at <= now() AND t.starts_at > now() - interval '7 days'
+        AND EXISTS (SELECT 1 FROM public.teia_rsvps r WHERE r.teia_id = _teia AND r.user_id = _user)
     )
     ELSE false
   END
@@ -139,9 +140,9 @@ REVOKE ALL ON FUNCTION public.pode_ganhar_estrela(uuid) FROM PUBLIC, anon, authe
 
 -- 3. Vídeo de amigo entra pendente -----------------------------------
 
-DROP POLICY IF EXISTS "Enviar vídeo para amiga" ON public.videos_amigos;
-CREATE POLICY "Enviar vídeo para amiga" ON public.videos_amigos FOR INSERT TO authenticated
-  WITH CHECK (de = auth.uid() AND status = 'pendente' AND public.sao_amigos(auth.uid(), para));
+DROP POLICY IF EXISTS "Gravar sobre uma amizade" ON public.videos_amigos;
+CREATE POLICY "Gravar sobre uma amizade" ON public.videos_amigos FOR INSERT TO authenticated
+  WITH CHECK (de = auth.uid() AND status = 'pendente' AND dono <> auth.uid() AND public.sao_amigos(auth.uid(), dono) AND path LIKE auth.uid()::text || '/%');
 
 -- 4. Figurinha do Pippo cobrada no INSERT ----------------------------
 
@@ -226,7 +227,7 @@ END $$;
 REVOKE ALL ON FUNCTION public.limpar_falhas_codigo() FROM PUBLIC, anon, authenticated;
 
 CREATE OR REPLACE FUNCTION public.usar_convite(_code text)
-RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path = 'public' AS $$
+RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public' AS $$
 DECLARE ok boolean; dona uuid;
 BEGIN
   IF auth.uid() IS NULL THEN RETURN false; END IF;
@@ -251,33 +252,44 @@ GRANT EXECUTE ON FUNCTION public.usar_convite(text) TO authenticated;
 
 -- 6. Resgate: código mais forte e limite de tentativas ---------------
 
-CREATE OR REPLACE FUNCTION public.gerar_resgate(p_campaign uuid)
-RETURNS TABLE (codigo text, expires_at timestamptz, bonus text, nome text)
+CREATE OR REPLACE FUNCTION public.gerar_resgate(p_campanha uuid)
+RETURNS TABLE (codigo text, vence_em timestamptz)
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = 'public' AS $$
-DECLARE camp record; novo text; expira timestamptz := now() + interval '30 minutes';
+DECLARE campanha public.partner_campaigns; sorteio text; novo_codigo text; expira timestamptz;
 BEGIN
   IF auth.uid() IS NULL THEN RETURN; END IF;
-  SELECT c.* INTO camp FROM public.partner_campaigns c WHERE c.id = p_campaign;
+  SELECT * INTO campanha FROM public.partner_campaigns
+   WHERE id = p_campanha AND ativa AND (termina_em IS NULL OR termina_em > now());
   IF NOT FOUND THEN RETURN; END IF;
-  IF NOT public.eh_parceiro_ativo(camp.partner_id) AND NOT public.is_teia_member(camp.teia_id::text, auth.uid()) THEN
-    RETURN;
+  IF NOT public.is_teia_member(campanha.teia_id::text, auth.uid()) THEN RETURN; END IF;
+  -- Reaproveita o código ainda válido desta pessoa para esta campanha.
+  SELECT r.code, r.expires_at INTO novo_codigo, expira
+    FROM public.campaign_redemptions r
+   WHERE r.campaign_id = p_campanha AND r.user_id = auth.uid()
+     AND r.redeemed_at IS NULL AND r.expires_at > now()
+   ORDER BY r.created_at DESC LIMIT 1;
+  IF novo_codigo IS NOT NULL THEN
+    RETURN QUERY SELECT novo_codigo, expira; RETURN;
   END IF;
-  -- 12 letras do alfabeto sem 0/O/1/I/L, sorteadas com gen_random_uuid
-  -- (48 bits). O formato antigo era XXXX-XXXX de md5(random()).
-  novo := translate(upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 12)),
-                    '0123456789', 'GHJKMNPQRS');
-  novo := substr(novo, 1, 4) || '-' || substr(novo, 5, 4) || '-' || substr(novo, 9, 4);
+  -- 12 letras sorteadas com gen_random_uuid (48 bits), no alfabeto sem
+  -- 0/O/1/I/L. O formato antigo era NOMMI-XXXX-XXXX de md5(random()).
+  sorteio := translate(upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 12)),
+                       '0123456789', 'GHJKMNPQRS');
+  novo_codigo := 'NOMMI-' || substr(sorteio, 1, 4) || '-' || substr(sorteio, 5, 4)
+                 || '-' || substr(sorteio, 9, 4);
+  expira := now() + interval '30 minutes';
   INSERT INTO public.campaign_redemptions (campaign_id, user_id, code, expires_at)
-    VALUES (p_campaign, auth.uid(), novo, expira);
-  RETURN QUERY SELECT novo, expira, camp.bonus, camp.title;
+    VALUES (p_campanha, auth.uid(), novo_codigo, expira);
+  RETURN QUERY SELECT novo_codigo, expira;
 END $$;
 REVOKE ALL ON FUNCTION public.gerar_resgate(uuid) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.gerar_resgate(uuid) TO authenticated;
 
-CREATE OR REPLACE FUNCTION public.validar_resgate(p_code text)
-RETURNS TABLE (ok boolean, bonus text, nome text, motivo text)
+CREATE OR REPLACE FUNCTION public.validar_resgate(p_codigo text)
+RETURNS TABLE (ok boolean, oferta text, apelido text, motivo text)
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = 'public' AS $$
-DECLARE r record; camp record; limpo text;
+DECLARE resgate public.campaign_redemptions; campanha public.partner_campaigns;
+        quem text; eh_dona boolean;
 BEGIN
   IF auth.uid() IS NULL THEN
     RETURN QUERY SELECT false, NULL::text, NULL::text, 'entre'::text; RETURN;
@@ -285,27 +297,28 @@ BEGIN
   IF NOT public.pode_tentar_codigo() THEN
     RETURN QUERY SELECT false, NULL::text, NULL::text, 'muitas_tentativas'::text; RETURN;
   END IF;
-  limpo := upper(regexp_replace(coalesce(p_code, ''), '[^A-Za-z0-9]', '', 'g'));
-  SELECT * INTO r FROM public.campaign_redemptions
-   WHERE upper(regexp_replace(code, '[^A-Za-z0-9]', '', 'g')) = limpo
-   ORDER BY created_at DESC LIMIT 1;
+  SELECT * INTO resgate FROM public.campaign_redemptions
+   WHERE code = upper(trim(coalesce(p_codigo, ''))) ORDER BY created_at DESC LIMIT 1;
   IF NOT FOUND THEN
     PERFORM public.registrar_falha_codigo();
     RETURN QUERY SELECT false, NULL::text, NULL::text, 'nao_achei'::text; RETURN;
   END IF;
-  SELECT * INTO camp FROM public.partner_campaigns WHERE id = r.campaign_id;
-  IF NOT public.eh_parceiro_ativo(camp.partner_id) THEN
+  SELECT * INTO campanha FROM public.partner_campaigns WHERE id = resgate.campaign_id;
+  SELECT EXISTS (SELECT 1 FROM public.teias t WHERE t.id = campanha.teia_id AND t.created_by = auth.uid())
+    INTO eh_dona;
+  IF NOT eh_dona THEN
     RETURN QUERY SELECT false, NULL::text, NULL::text, 'nao_e_parceiro'::text; RETURN;
   END IF;
-  IF r.redeemed_at IS NOT NULL THEN
-    RETURN QUERY SELECT false, camp.bonus, camp.title, 'ja_usado'::text; RETURN;
+  SELECT nickname INTO quem FROM public.profiles WHERE id = resgate.user_id;
+  IF resgate.redeemed_at IS NOT NULL THEN
+    RETURN QUERY SELECT false, campanha.oferta, quem, 'ja_usado'::text; RETURN;
   END IF;
-  IF r.expires_at < now() THEN
-    RETURN QUERY SELECT false, camp.bonus, camp.title, 'venceu'::text; RETURN;
+  IF resgate.expires_at < now() THEN
+    RETURN QUERY SELECT false, campanha.oferta, quem, 'venceu'::text; RETURN;
   END IF;
-  UPDATE public.campaign_redemptions SET redeemed_at = now() WHERE id = r.id;
+  UPDATE public.campaign_redemptions SET redeemed_at = now() WHERE id = resgate.id;
   PERFORM public.limpar_falhas_codigo();
-  RETURN QUERY SELECT true, camp.bonus, camp.title, 'ok'::text;
+  RETURN QUERY SELECT true, campanha.oferta, quem, 'ok'::text;
 END $$;
 REVOKE ALL ON FUNCTION public.validar_resgate(text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.validar_resgate(text) TO authenticated;
