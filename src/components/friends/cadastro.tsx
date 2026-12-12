@@ -481,7 +481,7 @@ export function Cadastro({
         <PassoSensivel
           titulo="O que é importante para você?"
           pergunta="Sua religião"
-          porQue="Religião pesa na afinidade de muita pessoas. Você só aparece assim se quiser: a chave de exibição nasce desligada e ninguém filtra por isso."
+          porQue="Religião pesa na afinidade de muitas pessoas. Você só aparece assim se quiser: a chave de exibição nasce desligada e ninguém filtra por isso."
           opcoes={OPCOES_RELIGIAO}
           valor={religiao}
           escolher={(v) => {
@@ -617,7 +617,7 @@ function PassoCelular({
     <section className="cd-tela" aria-labelledby="cd-t2">
       <h2 id="cd-t2">Qual é o seu celular?</h2>
       <p className="cd-sub">
-        A pessoas nunca divulga o seu número. Ele não aparece no seu perfil e serve só para a sua
+        Nós nunca divulgamos o seu número. Ele não aparece no seu perfil e serve só para a sua
         conta.
       </p>
       <div className="cd-celular">
@@ -654,7 +654,7 @@ function PassoInteresses({
   const [abertos, setAbertos] = useState<Record<string, boolean>>({});
   return (
     <section className="cd-tela" aria-labelledby="cd-t3">
-      <h2 id="cd-t3">O que te deixa empolgada?</h2>
+      <h2 id="cd-t3">O que te empolga?</h2>
       <p className="cd-sub">Adicione interesses e mostre sua personalidade. É assim que a nommi encontra pessoas que combinamm com você. Escolha de 5 a 10.</p>
       <p className="cd-contador" aria-live="polite">
         Minha seleção {escolhidos.length}/{MAX_INTERESSES}
@@ -926,7 +926,7 @@ function PassoFinal({
 }) {
   return (
     <section className="cd-tela" aria-labelledby="cd-t7">
-      <h2 id="cd-t7">Como a pessoas te chama?</h2>
+      <h2 id="cd-t7">Como nós te chamamos?</h2>
       <p className="cd-sub">Seu nommi é o apelido que aparece para as pessoas.</p>
       <label className="cd-campo">
         Seu nommi (apelido)
