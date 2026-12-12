@@ -7,7 +7,7 @@
  *
  * Três regras que não se mexem:
  *
- * 1. **Tudo é opcional.** Toda etapa tem "pular". Ninguém fica preso.
+ * 1. **Tudo é opcional.** Toda etapa tem "pular". Ninguém fica sem saída.
  * 2. **Nada de íntimo.** Não se pergunta estado civil, se tem filhos, religião,
  *    renda, nem nada que a pessoa não ofereceria no primeiro café.
  * 3. **A pessoa sabe o que é público.** Cada pergunta diz, na própria tela, se
@@ -83,7 +83,7 @@ export const COMO_FUNCIONA = [
   {
     titulo: "Pelo que vocês gostam",
     texto:
-      "Em Descobrir aparece pessoas com interesses parecidos com os seus. Quanto mais interesses você marca, melhor fica a fila. Quem você passa nunca fica sabendo.",
+      "Em Descobrir aparecem pessoas com interesses parecidos com os seus. Quanto mais interesses você marca, melhor fica a fila. Quem você passa nunca fica sabendo.",
   },
   {
     titulo: "Pelas tribos",
@@ -133,8 +133,8 @@ export const respondeuAlgo = (respostas: Partial<Record<Etapa["chave"], string>>
 export function recadoDoFim(respostas: Partial<Record<Etapa["chave"], string>>): string {
   const quantas = Object.keys(respostasParaSalvar(respostas)).length;
   if (quantas === 0)
-    return "Sem problema nenhum. Você conta quando quiser, em Meu nommi, e isso melhora o que a pessoas te mostra.";
+    return "Sem problema nenhum. Você conta quando quiser, em Meu nommi, e isso melhora o que nós te mostramos.";
   if (quantas < ETAPAS.length)
     return "Já dá para começar. O resto você completa quando der vontade, em Meu nommi.";
-  return "Pronto. Agora a pessoas consegue te mostrar pessoas que tem a ver com você.";
+  return "Pronto. Agora nós conseguimos te mostrar pessoas que têm a ver com você.";
 }
