@@ -4,11 +4,11 @@ import { joinTeia, leaveTeia, isMember, openTeias, WELCOME_TEXT } from "@/lib/tr
 import { chatStickers } from "@/lib/sticker-catalogue";
 
 describe("Tribos abertas", () => {
-  it('são 4 tribos abertas e a de desabafo é moderada com a regra "Aqui a gente escuta"', () => {
+  it('são 4 tribos abertas e a de desabafo é moderada com a regra "Aqui, nós escutamos"', () => {
     expect(openTeias).toHaveLength(4);
     const d = openTeias.find((t) => t.name === "Desabafo sem julgamento");
     expect(d?.moderated).toBe(true);
-    expect(d?.rule).toBe("Aqui a gente escuta");
+    expect(d?.rule).toBe("Aqui, nós escutamos");
   });
   it("conta nova não vem com nenhuma tribo; demonstração mantém as 3 atuais", () => {
     expect(emptyState.joinedTeias).toEqual([]);
@@ -31,7 +31,7 @@ describe("Figurinhas neutras", () => {
       "da hora demais",
       "estrela do karaokê",
       "mandou bem",
-      "a gente junto",
+      "todo mundo junto",
     ]);
   });
 });
