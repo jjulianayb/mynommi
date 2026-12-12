@@ -335,7 +335,7 @@ export function Combinar({ me }: { me: string }) {
         {faixaProcurando}
         {/* Sem cartas, a explicação vem PRIMEIRO. Antes a pessoa rolava tribos,
           banner e conexões inteiros antes de descobrir por que não havia
-          ninguém — e no Descobrir, onde a promessa é conhecer gente, isso lê
+          ninguém — e no Descobrir, onde a promessa é conhecer pessoas, isso lê
           como se o app tivesse quebrado. */}
         <EmptyState
           title={
@@ -344,7 +344,7 @@ export function Combinar({ me }: { me: string }) {
               : "Você conheceu todo mundo de hoje."
           }
           text={
-            doDia && doDia.restantes === 0 ? fraseTetoDePerfis(doDia.pro) : "Amanhã a nommi te apresenta gente nova."
+            doDia && doDia.restantes === 0 ? fraseTetoDePerfis(doDia.pro) : "Amanhã a nommi te apresenta pessoas novas."
           }
         >
           {doDia && doDia.restantes === 0 && !doDia.pro && (
@@ -499,14 +499,14 @@ export function Combinar({ me }: { me: string }) {
   );
 }
 
-/** A primeira coisa da página inicial: gente, e o que vocês têm em comum. */
+/** A primeira coisa da página inicial: pessoas, e o que vocês têm em comum. */
 export function PessoasParaVoce({ me }: { me: string }) {
   const { fila, curiosidade, doDia, ready } = useCombinar(Boolean(me));
   if (!ready || fila.length === 0) return null;
   return (
     <section className="home-section pessoas-para-voce" data-tour="pessoas">
       <div className="section-heading">
-        <h2>Gente para você conhecer</h2>
+        <h2>Pessoas para você conhecer</h2>
         <Link to="/descobrir" className="section-link">
           Ver todas
           <Icon name="arrow" />
