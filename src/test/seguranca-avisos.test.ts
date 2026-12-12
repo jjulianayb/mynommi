@@ -19,7 +19,7 @@ describe("migração 0074", () => {
       "estive_no_role",
       "pode_declarar_presenca",
     ]) {
-      expect(sql).toContain(`FUNCTION public.${nome}`); }
+      expect(sql).toContain(`FUNCTION public.${nome}`);
     }
     expect(sql).toContain("auth.uid() IN (_a, _b)");
     expect(sql).toContain(
@@ -34,7 +34,7 @@ describe("migração 0074", () => {
   it("figurinha do Pippo é cobrada no INSERT", () => {
     expect(sql).toContain("NEW.sticker BETWEEN 24 AND 52");
     for (const tabela of ["direct_messages", "teia_messages", "posts"]) {
-      expect(sql).toContain(`BEFORE INSERT ON public.${tabela}`); }
+      expect(sql).toContain(`BEFORE INSERT ON public.${tabela}`);
     }
     expect(sql).toContain(
       "REVOKE ALL ON FUNCTION public.gastar_figurinha() FROM PUBLIC, anon, authenticated",
