@@ -21,7 +21,7 @@ export function linkParaTribo(origem: string, codigo: string, teiaId?: number | 
 }
 
 /**
- * O texto do convite. Quem convida aparece pelo nome: convite de gente
+ * O texto do convite. Quem convida aparece pelo nome: convite de pessoa
  * conhecida é o que faz alguém instalar um app novo.
  */
 export function textoParaTribo(
@@ -30,7 +30,7 @@ export function textoParaTribo(
   tribo?: string,
   faltam?: number,
 ): string {
-  const nome = String(quem ?? "").trim() || "Uma amiga";
+  const nome = String(quem ?? "").trim() || "Alguém da nommi";
   if (tribo && faltam && faltam > 0)
     return (
       `${nome} te chamou para a tribo ${tribo} na nommi. ` +
@@ -39,7 +39,7 @@ export function textoParaTribo(
   if (tribo) return `${nome} te chamou para a tribo ${tribo} na nommi. Vem? ${link}`;
   return (
     `${nome} te chamou para a nommi, um app para fazer amizade de verdade: ` +
-    `você entra numa tribo por interesse e conversa com gente que gosta do mesmo que você. ${link}`
+    `você entra numa tribo por interesse e conversa com pessoas que gostam do mesmo que você. ${link}`
   );
 }
 
