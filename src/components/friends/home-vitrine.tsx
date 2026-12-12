@@ -17,7 +17,7 @@ const MOODS = [
   "Topando um café",
   "A fim de um rolê hoje",
   "Procurando companhia pra trilha",
-  "Só conhecendo gente nova",
+  "Só conhecendo pessoas novas",
 ];
 
 const THEME_KEY = "nommi-home-theme";
@@ -118,7 +118,7 @@ export function MatchCards({ list, myInterests }: { list: Person[]; myInterests:
   return (
     <section className="home-section">
       <div className="section-heading">
-        <h2>Gente que combina com você</h2>
+        <h2>Pessoas que combina com você</h2>
         <Link to="/descobrir" className="section-link">
           Ver todas
           <Icon name="arrow" />
