@@ -39,10 +39,10 @@ export const SELOS_PARA_VALER = 3;
 
 export function recadoDosSelos(selos: Selo[], nome: string): string {
   if (selos.length === 0)
-    return `Ninguém carimbou ${nome} ainda. Quem é amizade pode dizer como ela é.`;
+    return `Ninguém carimbou ${nome} ainda. Quem é amizade pode dizer como essa pessoa é.`;
   const total = selos.reduce((n, s) => n + s.quantos, 0);
   if (total < SELOS_PARA_VALER)
-    return `${total} ${total === 1 ? "amiga disse" : "amigas disseram"} como ${nome} é.`;
+    return `${total} ${total === 1 ? "pessoa disse" : "pessoas disseram"} como ${nome} é.`;
   return `${total} pessoas já disseram como ${nome} é.`;
 }
 
