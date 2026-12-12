@@ -1,7 +1,7 @@
-// TODO: exigir conta de parceiro autenticada quando houver login real
+// IA paga pela nommi: só para quem está logada (requireSupabaseAuth).
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { getRequestHeader } from "@tanstack/react-start/server";
+import { getRequestHeader } from "@tanstack/react-start/server"; import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 export type MeetupIdea = {
   title: string;
@@ -27,7 +27,7 @@ function allow(ip: string, now = Date.now()) {
   }
   list.push(now);
   hits.set(ip, list);
-  day.count++;
+  if (!ip.startsWith("u:")) day.count++;
   if (hits.size > 5000)
     for (const [k, v] of hits) if (!v.some((t) => now - t < 3_600_000)) hits.delete(k);
   return true;
@@ -69,15 +69,15 @@ const schema = {
   properties: { ideas: { type: "array", items: idea } },
 };
 
-export const suggestMeetupIdeas = createServerFn({ method: "POST" })
+export const suggestMeetupIdeas = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => Input.parse(d))
-  .handler(async ({ data }): Promise<{ ideas: MeetupIdea[]; error?: string }> => {
+  .handler(async ({ data, context }): Promise<{ ideas: MeetupIdea[]; error?: string }> => {
     const ip = (
       getRequestHeader("cf-connecting-ip") ||
       getRequestHeader("x-forwarded-for")?.split(",")[0] ||
       "desconhecido"
     ).trim();
-    if (!allow(ip)) return { ideas: [], error: LIMIT_MSG };
+    if (!allow(`u:${context.userId}`) || !allow(ip)) return { ideas: [], error: LIMIT_MSG };
     const key = process.env["LOVABLE_API_KEY"];
     if (!key) return { ideas: [], error: "As ideias de encontros não estão configuradas." };
     const f = {
