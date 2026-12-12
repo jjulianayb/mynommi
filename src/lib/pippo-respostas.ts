@@ -185,7 +185,7 @@ export const RESPOSTAS_DO_PIPPO: RespostaDoPippo[] = [
     depois: ["entrar", "segredo", "role"],
     pergunta: "O que é uma tribo?",
     resposta:
-      "Tribo é pessoas com algo em comum: café, trilha, jogos, maternidade. Você entra pelo interesse, não por estar sozinha. Dentro dela tem conversa que só quem está lá vê.",
+      "Tribo são pessoas com algo em comum: café, trilha, jogos, maternidade. Você entra pelo interesse, não por estar sozinha. Dentro dela tem conversa que só quem está lá vê.",
     palavras: ["tribo", "tribos", "grupo", "grupos", "comunidade"],
     ir: { to: "/grupos", rotulo: "Ver as tribos" },
   },
@@ -220,7 +220,7 @@ export const RESPOSTAS_DO_PIPPO: RespostaDoPippo[] = [
   },
   {
     id: "convidar",
-    abre: "Quanto mais pessoas boa, melhor.",
+    abre: "Quanto mais pessoas boas, melhor.",
     depois: ["role", "pagina", "tribo"],
     pergunta: "Como chamo alguém para a nommi?",
     resposta: "Toque no botão do meio e escolha “Chamar minha tribo”. Você manda o convite por lá.",
