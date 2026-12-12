@@ -92,7 +92,7 @@ export function MeusDireitos() {
           <div className="delete-confirm">
             <p>
               Some tudo: seu perfil, suas conversas, suas fotos, seus vídeos e sua participação nas
-              tribos. Não tem como desfazer, e a gente não guarda cópia para você se arrepender.
+              tribos. Não tem como desfazer, e nós não guardamos cópia para você se arrepender.
             </p>
             <p>
               Se quiser levar suas coisas antes, feche isto e toque em <b>Baixar meus dados</b>.

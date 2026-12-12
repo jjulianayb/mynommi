@@ -23,7 +23,7 @@ export const EXPLICACOES: Explicacao[] = [
     titulo: "O Radar é para quando você já está na rua.",
     texto:
       "Você liga, diz onde está, e vê quem da nommi está por perto agora. Serve para o encontro que acontece sem combinar: você está num café, alguém da sua tribo está a dois quarteirões.",
-    dica: "Ninguém vê o seu ponto exato, só uma distância aproximada. E some sozinho no tempo que você escolher.",
+    dica: "Ninguém vê o seu ponto exato, só uma distância aproximada. E some por si no tempo que você escolher.",
   },
   {
     chave: "descobrir",
@@ -36,7 +36,7 @@ export const EXPLICACOES: Explicacao[] = [
     chave: "tribos",
     titulo: "Tribo é conversa, não compromisso.",
     texto:
-      "Muita gente entra só para conversar e fazer amizade. Marcar rolê é opcional, e tem tribo que nunca marca nada. Está valendo do mesmo jeito.",
+      "Muitas pessoas entram só para conversar e fazer amizade. Marcar rolê é opcional, e tem tribo que nunca marca nada. Está valendo do mesmo jeito.",
   },
   {
     chave: "stories",

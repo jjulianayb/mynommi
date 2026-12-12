@@ -29,12 +29,12 @@ export function faltamPara(members: number, goal: number | null): number | null 
 
 /**
  * A frase da tribo diz quem está lá, não o que falta.
- * Tribo não é encontro esperando acontecer: muita gente só quer conversa.
+ * Tribo não é encontro esperando acontecer: muitas pessoas só querem conversa.
  * A meta, quando existe, entra como convite — nunca como pendência.
  */
 export function faseDaTribo(members: number, goal: number | null): string {
   const quantos = members === 1 ? "1 pessoa aqui" : `${members} pessoas aqui`;
-  if (members === 0) return "Ninguém aqui ainda. Seja a primeira";
+  if (members === 0) return "Ninguém aqui ainda. Seja a primeira pessoa";
   const faltam = faltamPara(members, goal);
   if (faltam === null || faltam === 0) return quantos;
   return `${quantos} · ${faltam} para a meta da tribo`;
@@ -45,7 +45,7 @@ export function fraseDoPulso(p: Pulso): string {
   if (p.entraramSemana > 0)
     return `${p.entraramSemana} ${p.entraramSemana === 1 ? "pessoa entrou" : "pessoas entraram"} numa tribo esta semana`;
   if (p.rolesAbertos > 0)
-    return `${p.rolesAbertos} ${p.rolesAbertos === 1 ? "rolê aberto" : "rolês abertos"} esperando gente`;
+    return `${p.rolesAbertos} ${p.rolesAbertos === 1 ? "rolê aberto" : "rolês abertos"} esperando pessoas`;
   if (p.tribos > 0)
     return `${p.tribos} ${p.tribos === 1 ? "tribo aberta" : "tribos abertas"} para entrar e conversar`;
   return `${p.pessoas} ${p.pessoas === 1 ? "pessoa" : "pessoas"} na nommi`;
@@ -69,7 +69,7 @@ export const linkDoConvite = (codigo: string, origem: string) =>
 
 /** Texto pronto para mandar no WhatsApp. */
 export function textoDoConvite(apelido: string, link: string): string {
-  return `Entrei na nommi, um app para fazer amizade de verdade: a gente entra numa tribo por interesse e marca de se encontrar. Vem comigo? ${link}`;
+  return `Entrei na nommi, um app para fazer amizade de verdade: nós entramos numa tribo por interesse e marca de se encontrar. Vem comigo? ${link}`;
 }
 
 type LinhaTribo = {

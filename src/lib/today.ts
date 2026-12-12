@@ -1,11 +1,11 @@
 import type { DemoState } from "./friends-data";
 
-export type ConnectChoice = "Conversar agora" | "Sair hoje" | "Só ver gente por aí";
+export type ConnectChoice = "Conversar agora" | "Sair hoje" | "Só ver pessoas por aí";
 export const HEAVY = "Hoje está pesado";
 export const CONNECT_OPTIONS: string[] = [
   "Conversar agora",
   "Sair hoje",
-  "Só ver gente por aí",
+  "Só ver pessoas por aí",
   HEAVY,
 ];
 
@@ -40,7 +40,7 @@ export const DAILY_QUESTIONS: { q: string; answers: Answer[] }[] = [
     ],
   },
   {
-    q: "Que lugar da sua cidade você mostraria a um amigo?",
+    q: "Que lugar da sua cidade você mostraria para alguém?",
     answers: [
       { person: 2, text: "O mirante perto da Pampulha." },
       { person: 8, text: "Uma livraria pequena no centro." },
@@ -60,7 +60,7 @@ export const DAILY_QUESTIONS: { q: string; answers: Answer[] }[] = [
     answers: [
       { person: 12, text: "Trilha cedo e cochilo à tarde." },
       { person: 13, text: "Série, sofá e alguém para comentar." },
-      { person: 2, text: "Almoço longo com gente boa." },
+      { person: 2, text: "Almoço longo com pessoas boas." },
     ],
   },
   {

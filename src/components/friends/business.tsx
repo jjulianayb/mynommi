@@ -211,7 +211,7 @@ function DemoWallet() {
     <>
       <Heading title="Carteira" />
       <p className="intro">
-        Use Pippins para aparecer para mais gente com interesses em comum. Sem ranking: o destaque
+        Use Pippins para aparecer para mais pessoas com interesses em comum. Sem ranking: o destaque
         só coloca você um pouco mais perto de quem combina.
       </p>
       <section className="card wallet-balance">
@@ -540,7 +540,7 @@ export function PartnerCommunity() {
       </div>
       <p className="small-note">
         Sua tribo da marca reúne quem gosta do lugar. Use Pippins para mostrar seus
-        encontros a mais gente por perto.
+        encontros a mais pessoas por perto.
       </p>
       <Button asChild variant="secondary" className="wide">
         <Link to="/carteira">

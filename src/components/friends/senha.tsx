@@ -135,7 +135,7 @@ export function RecuperarSenha() {
     <div className="entry-layout account-page">
       <Brand />
       <h1>Esqueceu a senha?</h1>
-      <p className="intro">Diga seu e-mail que a gente manda um link para você escolher outra.</p>
+      <p className="intro">Diga seu e-mail que nós mandamos um link para você escolher outra.</p>
       <form noValidate className="account-form" onSubmit={pedir}>
         <label>
           Seu e-mail

@@ -44,14 +44,14 @@ export function signupDetails(
     return {
       error:
         age >= 0 && age < 18
-          ? "O Nommi é para quem tem 18 anos ou mais."
+          ? "A nommi é para quem tem 18 anos ou mais."
           : "Confira sua data de nascimento.",
     };
   const interests = [...new Set(input.interests)].filter((i) => SIGNUP_INTERESTS.includes(i));
   // Três é o mínimo para a fila ter de onde partir; seis é onde o cadastro
   // ainda é curto. Quem quiser mais põe até 12 depois, em Meu nommi.
   if (interests.length < INTERESSES_NO_CADASTRO.minimo)
-    return { error: "Escolha pelo menos 3 interesses para a gente saber por onde começar." };
+    return { error: "Escolha pelo menos 3 interesses para sabermos por onde começar." };
   if (interests.length > INTERESSES_NO_CADASTRO.maximo)
     return { error: "Por aqui, até 6. Você põe o resto depois, no seu nommi." };
   return { data: { ...profile.data, birthday: input.birthday, interests } };
@@ -84,7 +84,7 @@ export function essentialDetails(
     return {
       error:
         age >= 0 && age < 18
-          ? "O Nommi é para quem tem 18 anos ou mais."
+          ? "A nommi é para quem tem 18 anos ou mais."
           : "Confira sua data de nascimento.",
     };
   return {

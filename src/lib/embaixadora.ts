@@ -20,7 +20,7 @@ export const TITULO_VAZIO: Titulo = {
   premium: false,
 };
 
-/** Como o título aparece na página: um selo só, igual para todas. */
+/** Como o título aparece na página: um selo só, igual para todo mundo. */
 export function selodeEmbaixadora(_t: Titulo): string {
   return "";
 }

@@ -176,7 +176,7 @@ export const RESPOSTAS_DO_PIPPO: RespostaDoPippo[] = [
     abre: "Boa, vamos de conta rápida.",
     depois: ["match", "criar-tribo", "tribo"],
     pergunta: "Quantas pessoas vejo por dia?",
-    resposta: `No plano grátis são ${PERFIS_GRATIS_POR_DIA} apresentações por dia e até ${MATCHES_GRATIS} matches. No Pro são ${PERFIS_PRO_POR_DIA} por dia e o match não tem teto. Amanhã vem gente nova.`,
+    resposta: `No plano grátis são ${PERFIS_GRATIS_POR_DIA} apresentações por dia e até ${MATCHES_GRATIS} matches. No Pro são ${PERFIS_PRO_POR_DIA} por dia e o match não tem teto. Amanhã vêm pessoas novas.`,
     palavras: ["dia", "quantas", "limite", "acabou", "acabaram", "gratis", "pro", "teto", "plano"],
   },
   {
@@ -185,7 +185,7 @@ export const RESPOSTAS_DO_PIPPO: RespostaDoPippo[] = [
     depois: ["entrar", "segredo", "role"],
     pergunta: "O que é uma tribo?",
     resposta:
-      "Tribo é gente com algo em comum: café, trilha, jogos, maternidade. Você entra pelo interesse, não por estar sozinha. Dentro dela tem conversa que só quem está lá vê.",
+      "Tribo são pessoas com algo em comum: café, trilha, jogos, maternidade. Você entra pelo interesse, não por estar sozinha. Dentro dela tem conversa que só quem está lá vê.",
     palavras: ["tribo", "tribos", "grupo", "grupos", "comunidade"],
     ir: { to: "/grupos", rotulo: "Ver as tribos" },
   },
@@ -220,7 +220,7 @@ export const RESPOSTAS_DO_PIPPO: RespostaDoPippo[] = [
   },
   {
     id: "convidar",
-    abre: "Quanto mais gente boa, melhor.",
+    abre: "Quanto mais pessoas boas, melhor.",
     depois: ["role", "pagina", "tribo"],
     pergunta: "Como chamo alguém para a nommi?",
     resposta: "Toque no botão do meio e escolha “Chamar minha tribo”. Você manda o convite por lá.",
@@ -347,7 +347,7 @@ export type TriboParaIndicar = {
   emComum: number;
 };
 
-/** O Pippo só indica tribo com gente (2 ou mais), que a pessoa ainda não tem e que não é a dele. */
+/** O Pippo só indica tribo com pessoas (2 ou mais), que a pessoa ainda não tem e que não é a dele. */
 export function indicarTribo(
   tribos: TriboParaIndicar[],
   idDaTriboDoPippo: number,

@@ -21,7 +21,7 @@
  */
 
 export const REGRAS_DA_NOMMI = [
-  "Ninguém é humilhada aqui. Nem por apelido, nem por piada, nem por indireta.",
+  "Aqui, ninguém sofre humilhação. Nem por apelido, nem por piada, nem por indireta.",
   "Nada de xingamento contra uma pessoa.",
   "Nada de racismo, machismo, homofobia, transfobia ou capacitismo.",
   "O que é dito numa tribo não sai dela sem quem falou deixar.",
@@ -177,7 +177,7 @@ export type Veredito = {
 export const RECADO_BARRADO =
   "Isso é xingamento contra uma pessoa, e aqui isso não vai. Diga o que te incomodou, sem atacar quem está do outro lado.";
 export const RECADO_GRUPO =
-  "Isso ofende um grupo inteiro de gente, e a nommi não é lugar para isso.";
+  "Isso ofende um grupo inteiro de pessoas, e a nommi não é lugar para isso.";
 export const RECADO_AVISO =
   "Tem palavrão aí. Pode mandar assim mesmo se for o seu jeito de falar, só não vale descer para cima de ninguém.";
 

@@ -31,7 +31,7 @@ export function Selos({
   return (
     <section className="selos">
       <div className="section-heading">
-        <h2>{souDono ? "O que seus amigos dizem" : `O que dizem de ${primeiro}`}</h2>
+        <h2>{souDono ? "O que suas amizades dizem" : `O que dizem de ${primeiro}`}</h2>
         {souAmiga && !souDono && (
           <Button variant="ghost" size="sm" onClick={() => setAbrindo(true)}>
             <Icon name="plus" />
@@ -43,7 +43,7 @@ export function Selos({
       {selos.length === 0 ? (
         <p className="small-note">
           {souDono
-            ? "Ninguém te carimbou ainda. Seus amigos podem dizer como você é — e isso ajuda a nommi a achar gente com a sua cara."
+            ? "Ninguém te carimbou ainda. Suas amizades podem dizer como você é — e isso ajuda a nommi a achar pessoas com a sua cara."
             : recadoDosSelos(selos, primeiro)}
         </p>
       ) : (

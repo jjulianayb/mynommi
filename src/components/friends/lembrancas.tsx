@@ -29,7 +29,7 @@ export function Lembrancas({ ativo }: { ativo: boolean }) {
   return (
     <section className="home-section" data-tour="lembrancas">
       <div className="section-heading">
-        <h2>Rolês que você foi</h2>
+        <h2>Rolês a que você foi</h2>
         <Link to="/convites" className="section-link">
           Ver rolês
           <Icon name="arrow" />
@@ -85,7 +85,7 @@ export function Lembrancas({ ativo }: { ativo: boolean }) {
               className="input"
               value={legenda}
               maxLength={MAX_LEGENDA}
-              placeholder="fui com a tribo do karaokê e a gente não parou de rir"
+              placeholder="fui com a tribo do karaokê e nós não paramos de rir"
               onChange={(e) => setLegenda(e.target.value)}
             />
           </label>

@@ -114,7 +114,7 @@ export function PersonalizarTribo({
           rows={3}
           maxLength={LIMITES.visao}
           value={p.visao}
-          placeholder="Ex.: Ser a tribo onde quem chegou na cidade encontra as primeiras amigas."
+          placeholder="Ex.: Ser a tribo onde quem chegou na cidade encontra as primeiras amizades."
           onChange={(e) => campo("visao")(e.target.value)}
         />
       </label>

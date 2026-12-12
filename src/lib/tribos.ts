@@ -64,7 +64,7 @@ export const openTeias: Tribo[] = [
     tone: "red",
     ids: [8, 7, 2],
     time: "Qualquer hora",
-    rule: "Aqui a gente escuta",
+    rule: "Aqui, nós escutamos",
     moderated: true,
     host: "Joana",
   },

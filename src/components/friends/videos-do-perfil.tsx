@@ -169,7 +169,7 @@ export function VideosDeAmigos({
       {noAr.length === 0 && esperando.length === 0 ? (
         <p className="small-note">
           {souDono
-            ? "Ninguém gravou sobre você ainda. Peça para uma amiga: é o que mais convence quem chega aqui."
+            ? "Ninguém gravou sobre você ainda. Peça para alguém próximo: é o que mais convence quem chega aqui."
             : `Ninguém gravou sobre ${primeiro} ainda.`}
         </p>
       ) : (
