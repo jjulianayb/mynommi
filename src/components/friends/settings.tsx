@@ -645,7 +645,7 @@ export function Legal({ kind }: { kind: "terms" | "privacy" | "help" }) {
             por tribo, não por aparência. Respeito e consentimento valem em toda conversa e em todo
             encontro.
           </p>
-          <h2>O que a pessoas espera de você</h2>
+          <h2>O que nós esperamos de você</h2>
           <p>
             Seja você: foto sua, nome pelo qual você atende. Não publique conteúdo ofensivo
             nem dado de outra pessoa sem a permissão dela. Não use a nommi para vender, cobrar ou
@@ -674,17 +674,17 @@ export function Legal({ kind }: { kind: "terms" | "privacy" | "help" }) {
           <h2>Quem cuida dos seus dados</h2>
           <p>{quemResponde()}</p>
           <p>
-            Dúvida, pedido ou reclamação sobre seus dados: <b>{RESPONSAVEL.email}</b>. A pessoas
-            responde em até 15 dias.
+            Dúvida, pedido ou reclamação sobre seus dados: <b>{RESPONSAVEL.email}</b>. Nós
+            respondemos em até 15 dias.
           </p>
           <h2>Onde seus dados ficam</h2>
           <p>
             Seu perfil, suas conversas, suas tribos e suas fotos ficam num servidor, não no seu
             aparelho, protegidos por regras que conferem, a cada leitura, se quem está pedindo tem
-            direito de ver aquilo. Esse servidor fica fora do Brasil, e por isso a pessoas exige por
+            direito de ver aquilo. Esse servidor fica fora do Brasil, e por isso nós exigimos por
             contrato da empresa que hospeda as mesmas proteções que a lei brasileira exige da nommi.
           </p>
-          <h2>O que a pessoas guarda</h2>
+          <h2>O que nós guardamos</h2>
           <p>
             Só o que o app precisa para funcionar: seu e-mail e sua senha (guardada embaralhada,
             ninguém aqui consegue ler) ou sua conta Google; apelido, cidade, interesses, o texto
@@ -735,7 +735,7 @@ export function Legal({ kind }: { kind: "terms" | "privacy" | "help" }) {
             quer te vender coisa. Se um juiz ou a polícia pedir algo por ordem legal, nós cumprimos,
             e avisa você quando a lei deixar.
           </p>
-          <h2>Quanto tempo a pessoas guarda</h2>
+          <h2>Quanto tempo nós guardamos</h2>
           <ul className="legal-prazos">
             {PRAZOS.map((p) => (
               <li key={p.o}>
