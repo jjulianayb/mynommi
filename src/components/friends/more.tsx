@@ -571,7 +571,7 @@ export function Signup() {
         <fieldset>
           <legend>O que você procura?</legend>
           <div className="chips">
-            {["conversar online", "gente por perto", "teias"].map((g) => (
+            {["conversar online", "pessoas por perto", "teias"].map((g) => (
               <Button
                 type="button"
                 key={g}
@@ -683,7 +683,7 @@ export function Pro() {
           <ul>
             <li>{PERFIS_PRO_POR_DIA} perfis por dia</li>
             <li>Match sem teto</li>
-            <li>Ver quem já quer ser sua amiga</li>
+            <li>Ver quem quer fazer amizade com você</li>
             <li>Criar sua própria tribo</li>
             <li>Figurinhas do Pippo de graça</li>
             <li>Coroa dourada no perfil</li>
