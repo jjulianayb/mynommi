@@ -647,7 +647,7 @@ export function Legal({ kind }: { kind: "terms" | "privacy" | "help" }) {
           </p>
           <h2>O que a pessoas espera de você</h2>
           <p>
-            Seja você mesma: foto sua, nome pelo qual você atende. Não publique conteúdo ofensivo
+            Seja você: foto sua, nome pelo qual você atende. Não publique conteúdo ofensivo
             nem dado de outra pessoa sem a permissão dela. Não use a nommi para vender, cobrar ou
             arrastar pessoas para fora do app.
           </p>
@@ -705,7 +705,7 @@ export function Legal({ kind }: { kind: "terms" | "privacy" | "help" }) {
           <h2>Os dados delicados</h2>
           <p>
             Entrar numa tribo política, religiosa ou LGBT diz muito sobre você. A lei chama isso de
-            dado sensível, e a pessoas trata assim: antes de você entrar numa tribo dessas, a nommi
+            dado sensível, e nós tratamos assim: antes de você entrar numa tribo dessas, a nommi
             avisa e pergunta se você concorda. Você pode sair quando quiser, e sair apaga sua
             participação. Esse dado nunca sai da nommi: não vira anúncio, não vira lista, não é
             vendido e não é compartilhado com ninguém.
@@ -754,12 +754,12 @@ export function Legal({ kind }: { kind: "terms" | "privacy" | "help" }) {
           <h2>Idade</h2>
           <p>
             A nommi é para quem tem 18 anos ou mais, e a data de nascimento é conferida no cadastro.
-            Se a pessoas descobrir uma conta de menor de idade, a conta é apagada. Se você vir uma,
+            Se nós descobrirmos uma conta de menor de idade, a conta é apagada. Se você vir uma,
             denuncie dentro do app.
           </p>
           <h2>Quando isto mudar</h2>
           <p>
-            Se a pessoas mudar alguma coisa que importa, avisa dentro do app antes de valer. A data
+            Se nós mudarmos alguma coisa que importa, avisamos dentro do app antes de valer. A data
             desta versão está no começo da página.
           </p>
         </>
