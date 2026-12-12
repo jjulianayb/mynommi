@@ -34,7 +34,7 @@ export function taxaDeVolta(n: Numeros): number {
 
 /**
  * O número que importa num app de amizade não é cadastro: é quantas pessoas
- * virou amizade de verdade. Esta frase diz, sem rodeio, em que pé estamos.
+ * viraram amizade de verdade. Esta frase diz, sem rodeio, em que pé estamos.
  */
 export function oQueOsNumerosDizem(n: Numeros): string {
   if (n.cadastrados < 5)
