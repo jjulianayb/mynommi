@@ -17,7 +17,7 @@ export const PASSOS_DO_TOUR: PassoDoTour[] = [
   {
     id: "pessoas",
     alvo: '[data-tour="pessoas"]',
-    titulo: "Gente para você conhecer",
+    titulo: "Pessoas para você conhecer",
     texto:
       "Estes são os rostos de quem está na nommi perto de você. Embaixo de cada um aparece o que vocês têm em comum.",
     preferido: "abaixo",
@@ -27,7 +27,7 @@ export const PASSOS_DO_TOUR: PassoDoTour[] = [
     alvo: '[data-tour="descobrir"]',
     titulo: "Aqui acontece o match",
     texto:
-      "Você vê uma pessoa por vez, com os interesses dela. Diz se quer conhecer ou passa. Se os dois quiserem, viram amizade na hora.",
+      "Você vê uma pessoa por vez, com os interesses dela. Diz se quer conhecer ou passa. Se as duas pessoas quiserem, viram amizade na hora.",
     preferido: "acima",
   },
   {
