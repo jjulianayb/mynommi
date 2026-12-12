@@ -176,7 +176,7 @@ export const RESPOSTAS_DO_PIPPO: RespostaDoPippo[] = [
     abre: "Boa, vamos de conta rápida.",
     depois: ["match", "criar-tribo", "tribo"],
     pergunta: "Quantas pessoas vejo por dia?",
-    resposta: `No plano grátis são ${PERFIS_GRATIS_POR_DIA} apresentações por dia e até ${MATCHES_GRATIS} matches. No Pro são ${PERFIS_PRO_POR_DIA} por dia e o match não tem teto. Amanhã vem pessoas novas.`,
+    resposta: `No plano grátis são ${PERFIS_GRATIS_POR_DIA} apresentações por dia e até ${MATCHES_GRATIS} matches. No Pro são ${PERFIS_PRO_POR_DIA} por dia e o match não tem teto. Amanhã vêm pessoas novas.`,
     palavras: ["dia", "quantas", "limite", "acabou", "acabaram", "gratis", "pro", "teto", "plano"],
   },
   {
