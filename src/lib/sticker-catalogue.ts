@@ -36,7 +36,7 @@ const triboCaptions = [
   "só mais uma música",
   "paz e carinho",
   "amei demais",
-  "a gente junto",
+  "todo mundo junto",
 ];
 
 /** Pacote do Pippo, o mascote. Figurinhas aprovadas pela Ju em 31/10/2026. */
@@ -47,7 +47,7 @@ const pippoCaptions = [
   "É bolacha, não biscoito",
   "Que drama!",
   "Setor de milagres, bom dia!",
-  "Eu vejo gente doida toda vez que entro nesse grupo",
+  "Eu vejo pessoas doidas toda vez que entro nesse grupo",
   "O bagulho é doido",
   "Vida longa aos loucos",
   "Eu gosto assim: clima hostil",
