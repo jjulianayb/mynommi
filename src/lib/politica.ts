@@ -20,7 +20,7 @@ export const RESPONSAVEL = {
 /** Muda quando o texto muda. É o que fica gravado no aceite de cada pessoa. */
 export const VERSAO_DOS_TEXTOS = "2026-10-29";
 
-/** A frase de abertura da política: quem é o controlador, em português de gente. */
+/** A frase de abertura da política: quem é o controlador, em português simples. */
 export function quemResponde(r = RESPONSAVEL) {
   if (r.tipo === "empresa" && r.nome && r.documento)
     return `A nommi é um aplicativo da ${r.nome}, CNPJ ${r.documento}${
@@ -33,7 +33,7 @@ export function quemResponde(r = RESPONSAVEL) {
   return "A nommi está com o registro da empresa em andamento. Até sair, quem responde por tudo o que está escrito aqui é a pessoa que toca a nommi, pelo contato abaixo. Assim que o registro sair, o nome e o CNPJ aparecem nesta mesma linha, com aviso dentro do app.";
 }
 
-/** Quanto tempo a nommi guarda cada coisa. Prazo que a gente cumpre de verdade. */
+/** Quanto tempo a nommi guarda cada coisa. Prazo que nós cumprimos de verdade. */
 export const PRAZOS = [
   { o: "Seu perfil, suas conversas e suas tribos", quanto: "Enquanto sua conta existir" },
   { o: "Story", quanto: "1 hora no ar, e some do servidor junto" },
