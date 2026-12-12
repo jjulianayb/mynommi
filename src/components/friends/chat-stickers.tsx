@@ -218,7 +218,7 @@ export function ChatStickerTray({
   const { cloudUser, demoMode } = useDemoSession();
   const contaReal = !!cloudUser && !demoMode;
   const { titulo } = useMeuTitulo(contaReal);
-  const { saldo, gastarFigurinha } = useCreditosFigurinha(contaReal, cloudUser?.id);
+  const { saldo } = useCreditosFigurinha(contaReal, cloudUser?.id); // desconto é do gatilho no banco (0074)
   const [tab, setTab] = useState<Tab>("Pacotes");
   const [making, setMaking] = useState(false);
   const [query, setQuery] = useState("");
@@ -288,11 +288,8 @@ export function ChatStickerTray({
                   notify("Sem Pippins. Ganhe +2 por convite que vingar.");
                   return;
                 }
-                const ok = await gastarFigurinha();
-                if (!ok) {
-                  notify("Não foi possível usar o Pippin agora.");
-                  return;
-                }
+                // Sem descontar aqui: o INSERT cobra 1 Pippin no banco (0074).
+                
                 notify("Figurinha do Pippo enviada · 1 Pippin");
               }
             }
