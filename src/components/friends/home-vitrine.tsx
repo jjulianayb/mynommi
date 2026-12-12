@@ -118,7 +118,7 @@ export function MatchCards({ list, myInterests }: { list: Person[]; myInterests:
   return (
     <section className="home-section">
       <div className="section-heading">
-        <h2>Pessoas que combina com você</h2>
+        <h2>Pessoas que combinam com você</h2>
         <Link to="/descobrir" className="section-link">
           Ver todas
           <Icon name="arrow" />
