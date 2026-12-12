@@ -207,7 +207,7 @@ const PAPO: Papo[] = [
     versoes: [
       [
         "Acontece, e não é culpa sua.",
-        "Se quiser, manda uma segunda mensagem leve. Se não vier resposta, segue para a próxima conexão, que tem muita pessoas legal por aqui.",
+        "Se quiser, manda uma segunda mensagem leve. Se não vier resposta, segue para a próxima conexão, que tem muitas pessoas legais por aqui.",
       ],
       [
         "No começo todo mundo enrola um pouco.",
