@@ -19,7 +19,7 @@ describe("taxa de volta", () => {
 
 describe("o que os números dizem", () => {
   it("com pouca gente, não conclui nada", () => {
-    expect(oQueOsNumerosDizem({ ...base, cadastrados: 3 })).toMatch(/Gente de menos/);
+    expect(oQueOsNumerosDizem({ ...base, cadastrados: 3 })).toMatch(/Pessoas de menos/);
   });
   it("ninguém abrindo é o alarme, não o cadastro", () => {
     expect(oQueOsNumerosDizem({ ...base, ativosSemana: 0 })).toMatch(/alarme/);
