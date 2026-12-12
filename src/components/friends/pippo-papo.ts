@@ -34,7 +34,7 @@ const PAPO: Papo[] = [
     versoes: [
       ["Opa, que bom te ver por aqui!", "Hoje você está mais para tribo nova ou para rolê marcado?"],
       ["Oi! Pippo na área.", "Me conta: o que te trouxe na nommi hoje?"],
-      ["E aí! Chegou na hora boa.", "Quer achar gente nova ou ver o que rola na sua tribo?"],
+      ["E aí! Chegou na hora boa.", "Quer achar pessoas novas ou ver o que rola na sua tribo?"],
     ],
     sugere: ["tribo", "match", "role"],
   },
@@ -109,7 +109,7 @@ const PAPO: Papo[] = [
   {
     palavras: ["feliz", "adorei", "amei", "gostei", "legal", "massa", "show"],
     versoes: [
-      ["Que bom! Isso me deixa animado.", "Conta para uma amiga que a nommi é melhor com mais gente."],
+      ["Que bom! Isso me deixa animado.", "Conta para alguém que a nommi é melhor com mais pessoas."],
       ["Boa! Vou guardar essa.", "Quer convidar alguém para ir junto?"],
     ],
     sugere: ["convidar"],
@@ -119,7 +119,7 @@ const PAPO: Papo[] = [
     versoes: [
       [
         "Poxa, sinto muito.",
-        "Se quiser, um rolê leve com gente nova ajuda a mudar o clima. Sem pressa, tá?",
+        "Se quiser, um rolê leve com pessoas novas ajuda a mudar o clima. Sem pressa, tá?",
       ],
     ],
   },
@@ -196,7 +196,7 @@ const PAPO: Papo[] = [
         "Em Convidar você manda o convite direto para as suas amizades.",
       ],
       [
-        "Traz uma amiga que até o primeiro rolê fica mais fácil.",
+        "Chama alguém que até o primeiro rolê fica mais fácil.",
         "O convite fica em Convidar, no menu.",
       ],
     ],
@@ -207,7 +207,7 @@ const PAPO: Papo[] = [
     versoes: [
       [
         "Acontece, e não é culpa sua.",
-        "Se quiser, manda uma segunda mensagem leve. Se não vier resposta, segue para a próxima conexão, que tem muita gente legal por aqui.",
+        "Se quiser, manda uma segunda mensagem leve. Se não vier resposta, segue para a próxima conexão, que tem muita pessoas legal por aqui.",
       ],
       [
         "No começo todo mundo enrola um pouco.",
