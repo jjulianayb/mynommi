@@ -60,7 +60,7 @@ export function novoCodigo(apelido: string): string {
       .replace(/[^A-Za-z0-9]/g, "")
       .toUpperCase()
       .slice(0, 6) || "NOMMI";
-  const sorte = Math.random().toString(36).slice(2, 6).toUpperCase();
+  const alfabeto = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; const bytes = crypto.getRandomValues(new Uint8Array(8)); const sorte = Array.from(bytes, (b) => alfabeto[b % alfabeto.length]).join(""); // 8 sorteados com crypto: o apelido é público, o sufixo é o segredo
   return `${base}-${sorte}`;
 }
 
