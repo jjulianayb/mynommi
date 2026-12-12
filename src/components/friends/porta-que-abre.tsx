@@ -29,7 +29,7 @@ export function PortaQueAbre({ membros }: { membros: number }) {
             <p>{convite}</p>
             <Link to="/convidar" className="porta-botao">
               <Icon name="send" />
-              Chamar amigas
+              Chamar amizades
             </Link>
           </div>
         </>
