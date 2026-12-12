@@ -33,21 +33,21 @@ export function taxaDeVolta(n: Numeros): number {
 }
 
 /**
- * O número que importa num app de amizade não é cadastro: é quanta gente
+ * O número que importa num app de amizade não é cadastro: é quantas pessoas
  * virou amizade de verdade. Esta frase diz, sem rodeio, em que pé estamos.
  */
 export function oQueOsNumerosDizem(n: Numeros): string {
   if (n.cadastrados < 5)
-    return "Gente de menos para concluir qualquer coisa. Convide a primeira turma.";
+    return "Pessoas de menos para concluir qualquer coisa. Convide a primeira turma.";
   if (n.ativosSemana === 0)
     return "Ninguém abriu o app nesta semana. Isso é o alarme, não o cadastro.";
   if (n.amizades === 0)
-    return "Tem gente entrando, mas ninguém virou amizade ainda. O match é o gargalo.";
+    return "Tem pessoas entrando, mas ninguém virou amizade ainda. O match é o gargalo.";
   if (n.voltaram < n.cadastrados / 3)
-    return "A maioria entrou e não voltou. Antes de trazer mais gente, descubra por quê.";
+    return "A maioria entrou e não voltou. Antes de trazer mais pessoas, descubra por quê.";
   if (n.conversas === 0)
     return "Viraram amizade e não conversaram. O problema está depois do match.";
-  return "Gente entrando, voltando e conversando. Agora sim dá para trazer mais.";
+  return "Pessoas entrando, voltando e conversando. Agora sim dá para trazer mais.";
 }
 
 export function useNumeros(souAdmin: boolean) {
