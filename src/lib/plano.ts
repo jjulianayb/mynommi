@@ -20,8 +20,8 @@ export const DIAS_DE_PIPPIN = 90;
 /** O que dizer quando o baralho do dia acaba. */
 export function fraseTetoDePerfis(pro: boolean): string {
   return pro
-    ? `São ${PERFIS_PRO_POR_DIA} apresentações por dia, e você aproveitou todas. Amanhã a nommi volta com gente nova.`
-    : `São ${PERFIS_GRATIS_POR_DIA} apresentações por dia no plano grátis. Amanhã vem gente nova — e no Pro são ${PERFIS_PRO_POR_DIA} por dia.`;
+    ? `São ${PERFIS_PRO_POR_DIA} apresentações por dia, e você aproveitou todas. Amanhã a nommi volta com pessoas novas.`
+    : `São ${PERFIS_GRATIS_POR_DIA} apresentações por dia no plano grátis. Amanhã vêm pessoas novas — e no Pro são ${PERFIS_PRO_POR_DIA} por dia.`;
 }
 
 /** O que dizer quando o plano grátis não fecha mais match. */
