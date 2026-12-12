@@ -169,7 +169,7 @@ export function BoasVindas({ me, aoFechar }: { me: string; aoFechar: () => void 
         {passo === 1 && (
           <section className="cd-tela">
             <h2 id="bv-titulo">Onde você está?</h2>
-            <p className="cd-sub">É assim que a nommi mostra gente e rolês perto de você.</p>
+            <p className="cd-sub">É assim que a nommi mostra pessoas e rolês perto de você.</p>
             <label className="cd-campo">
               Sua cidade
               <input
